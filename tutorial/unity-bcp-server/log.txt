@@ -1,713 +1,1102 @@
-[16:41:52] BcpServer: Close start
-[16:41:52] BcpServer: Close finished
-[16:41:52] Setting up message handler callback functions
-[16:41:52] Setting up BCP server (listening on port 5050)
-[16:41:52] BcpServer: Initializing
-[16:41:52] BcpServer: Unity Media Controller 0.53.0
-[16:41:52] BcpServer: BCP Specification Version 1.1
-[16:41:52] BcpServer: Establishing local endpoint for the socket (0.0.0.0:5050)
-[16:41:52] BcpServer: Waiting for a connection...
-[16:41:52] BcpServer: ListenForConnection thread start
-[16:41:52] BcpServer: Waiting for client to connect...
-[16:42:23] BcpServer: HandleClientCommunications thread start
-[16:42:23] BcpServer: >>>>>>>>>>>>>> Received raw message: hello?version=1.1&controller_name=Mission%20Pinball%20Framework&controller_version=0.81.0&gmc_version=1.0.0
+[21:34:34] BcpServer: Close start
+[21:34:34] BcpServer: Close finished
+[21:34:34] Setting up message handler callback functions
+[21:34:34] Setting up BCP server (listening on port 5050)
+[21:34:34] BcpServer: Initializing
+[21:34:34] BcpServer: Unity Media Controller 0.53.0
+[21:34:34] BcpServer: BCP Specification Version 1.1
+[21:34:34] BcpServer: Establishing local endpoint for the socket (0.0.0.0:5050)
+[21:34:34] BcpServer: Waiting for a connection...
+[21:34:34] BcpServer: ListenForConnection thread start
+[21:34:34] BcpServer: Waiting for client to connect...
+[21:34:50] BcpServer: HandleClientCommunications thread start
+[21:34:50] BcpServer: >>>>>>>>>>>>>> Received raw message: hello?version=1.1&controller_name=Mission%20Pinball%20Framework&controller_version=0.81.0&gmc_version=1.0.0
 
-[16:42:23] BcpServer: >>>>>>>>>>>>>> Received "hello" message: hello?version=1.1&controller_name=Mission%20Pinball%20Framework&controller_version=0.81.0&gmc_version=1.0.0
-[16:42:23] BcpServer: >>>>>>>>>>>>>> Received raw message: reset
+[21:34:50] BcpServer: >>>>>>>>>>>>>> Received "hello" message: hello?version=1.1&controller_name=Mission%20Pinball%20Framework&controller_version=0.81.0&gmc_version=1.0.0
+[21:34:50] BcpServer: >>>>>>>>>>>>>> Received raw message: reset
 
-[16:42:23] BcpServer: >>>>>>>>>>>>>> Received "reset" message: reset
-[16:43:21] Processing "hello" message
-[16:43:21] BcpServer: <<<<<<<<<<<<<< Sending "hello" message: hello?version=1.1&controller_name=Unity+Media+Controller&controller_version=0.53.0
+[21:34:50] BcpServer: >>>>>>>>>>>>>> Received "reset" message: reset
+[21:34:57] Processing "hello" message
+[21:34:57] BcpServer: <<<<<<<<<<<<<< Sending "hello" message: hello?version=1.1&controller_name=Unity+Media+Controller&controller_version=0.53.0
 
-[16:43:21] BcpServer: <<<<<<<<<<<<<< Sending "monitor_start" message: monitor_start?category=machine_vars
+[21:34:57] BcpServer: <<<<<<<<<<<<<< Sending "monitor_start" message: monitor_start?category=machine_vars
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=credits_string&value=FREE%20PLAY
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=credits_string&value=FREE%20PLAY
 
-[16:43:21] BcpServer: <<<<<<<<<<<<<< Sending "monitor_start" message: monitor_start?category=player_vars
+[21:34:57] BcpServer: <<<<<<<<<<<<<< Sending "monitor_start" message: monitor_start?category=player_vars
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=credits_string&value=FREE%20PLAY
-[16:43:21] BcpServer: <<<<<<<<<<<<<< Sending "monitor_start" message: monitor_start?category=switches
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=credits_string&value=FREE%20PLAY
+[21:34:57] BcpServer: <<<<<<<<<<<<<< Sending "monitor_start" message: monitor_start?category=switches
 
-[16:43:21] BcpServer: <<<<<<<<<<<<<< Sending "monitor_start" message: monitor_start?category=modes
+[21:34:57] BcpServer: <<<<<<<<<<<<<< Sending "monitor_start" message: monitor_start?category=modes
 
-[16:43:21] BcpServer: <<<<<<<<<<<<<< Sending "monitor_start" message: monitor_start?category=core_events
+[21:34:57] BcpServer: <<<<<<<<<<<<<< Sending "monitor_start" message: monitor_start?category=core_events
 
-[16:43:21] BcpServer: <<<<<<<<<<<<<< Sending "register_trigger" message: register_trigger?event=high_score_enter_initials
+[21:34:57] BcpServer: <<<<<<<<<<<<<< Sending "register_trigger" message: register_trigger?event=high_score_enter_initials
 
-[16:43:21] BcpServer: <<<<<<<<<<<<<< Sending "register_trigger" message: register_trigger?event=high_score_award_display
+[21:34:57] BcpServer: <<<<<<<<<<<<<< Sending "register_trigger" message: register_trigger?event=high_score_award_display
 
-[16:43:21] Processing "reset" message
-[16:43:21] BcpServer: <<<<<<<<<<<<<< Sending "reset_complete" message: reset_complete
+[21:34:57] Processing "reset" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=master_volume&value=float:0.5
 
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=master_volume&value=float:0.5
+[21:34:57] BcpServer: <<<<<<<<<<<<<< Sending "reset_complete" message: reset_complete
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=master_volume&value=float:0.5
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=mpf_version&value=Mission%20Pinball%20Framework%20v0.81.0
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=master_volume&value=float:0.5
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=mpf_version&value=Mission%20Pinball%20Framework%20v0.81.0
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=mpf_version&value=Mission%20Pinball%20Framework%20v0.81.0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=mpf_extended_version&value=Mission%20Pinball%20Framework%20v0.81.0%2C%20Config%20version%3A6%2C%20Show%20version%3A%206%2C%20BCP%20version%3A1.1
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=mpf_version&value=Mission%20Pinball%20Framework%20v0.81.0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=mpf_extended_version&value=Mission%20Pinball%20Framework%20v0.81.0%2C%20Config%20version%3A6%2C%20Show%20version%3A%206%2C%20BCP%20version%3A1.1
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=mpf_extended_version&value=Mission%20Pinball%20Framework%20v0.81.0%2C%20Config%20version%3A6%2C%20Show%20version%3A%206%2C%20BCP%20version%3A1.1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=python_version&value=3.14.10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=mpf_extended_version&value=Mission%20Pinball%20Framework%20v0.81.0%2C%20Config%20version%3A6%2C%20Show%20version%3A%206%2C%20BCP%20version%3A1.1
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=python_version&value=3.14.10
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=python_version&value=3.14.10
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=platform&value=Windows-11-10.0.22621-SP0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=python_version&value=3.14.10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=platform&value=Windows-11-10.0.22621-SP0
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=platform&value=Windows-11-10.0.22621-SP0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=platform_system&value=Windows
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=platform&value=Windows-11-10.0.22621-SP0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=platform_system&value=Windows
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=platform_system&value=Windows
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=platform_release&value=11
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=platform_system&value=Windows
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=platform_release&value=11
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=platform_release&value=11
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=platform_version&value=10.0.22621
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=platform_release&value=11
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=platform_version&value=10.0.22621
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=platform_version&value=10.0.22621
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=platform_machine&value=AMD64
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=platform_version&value=10.0.22621
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=platform_machine&value=AMD64
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=platform_machine&value=AMD64
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=log_file_path&value=C%3A%5CCobraPin%5Ctutorial%5Clogs%5C2026-11-21-16-42-20-mpf-CrowPC.log
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=platform_machine&value=AMD64
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=log_file_path&value=C%3A%5CCobraPin%5Ctutorial%5Clogs%5C2026-12-05-21-34-47-mpf-CrowPC.log
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=log_file_path&value=C%3A%5CCobraPin%5Ctutorial%5Clogs%5C2026-11-21-16-42-20-mpf-CrowPC.log
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_events_game_ended&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=log_file_path&value=C%3A%5CCobraPin%5Ctutorial%5Clogs%5C2026-12-05-21-34-47-mpf-CrowPC.log
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_events_game_ended&value=int:0
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_events_game_ended&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_events_game_started&value=int:1
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_events_game_ended&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_events_game_started&value=int:10
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_events_game_started&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_016&value=int:1
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_events_game_started&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_016&value=int:10
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_016&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_017&value=int:1
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_016&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_017&value=int:10
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_017&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_018&value=int:1
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_017&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_018&value=int:10
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_018&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_08&value=int:1
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_018&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_08&value=int:10
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_08&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_09&value=int:1
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_08&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_09&value=int:10
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_09&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_1-0-38&value=int:1
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_09&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_1-0-38&value=int:10
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_1-0-38&value=int:1
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_1-0-39&value=int:1
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_1-0-38&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_1-0-39&value=int:10
 
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_1-0-39&value=int:1
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_2bank_bottom&value=int:1
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_1-0-39&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_2bank_bottom&value=int:10
 
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_2bank_bottom&value=int:1
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_3bank_left&value=int:1
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_2bank_bottom&value=int:10
+                                                  [21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_3bank_left&value=int:10
 
-                                                  [16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_3bank_left&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_3bank_mid&value=int:1
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_3bank_left&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_3bank_mid&value=int:10
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_3bank_mid&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_3bank_right&value=int:1
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_3bank_mid&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_3bank_right&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_3bank_right&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_46&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_46&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_47&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_47&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_4th_coin&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_4th_coin&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_53&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_53&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_543bank_mid&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_543bank_mid&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_553bank_bot&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_553bank_bot&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_ball_launch_button&value=int:3
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_ball_launch_button&value=int:3
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_ball_launch_button_JUNK&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_ball_launch_button_JUNK&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_center_coin&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_center_coin&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_center_ramp_exit&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_center_ramp_exit&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_center_ramp_standup&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_center_ramp_standup&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_extra_ball&value=int:10
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_extra_ball&value=int:10
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_flipper_left&value=int:4
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_flipper_left&value=int:4
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_flipper_right&value=int:4
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_flipper_right&value=int:4
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_junk3&value=int:10
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_junk3&value=int:10
+[21:34:57] Processing "machine_variable" message
+                                                                                                                                [21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_junk4&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_junk5&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_junk5&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_junk_1&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_junk_1&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_junk_2&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_junk_2&value=int:10
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_left_coin&value=int:10
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_left_coin&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_left_inlane&value=int:10
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_left_inlane&value=int:10
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_left_orbit_rollover&value=int:10
+
+                                                  [21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_left_orbit_rollover&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_left_outlane&value=int:10
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_left_outlane&value=int:10
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_left_ramp_enter&value=int:10
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+                                                                                                                                                        [21:34:57] Processing "machine_variable" message
+                                                                                                                                         [21:34:57] Processing "machine_variable" message
+                                                                                                                                                       [21:34:57] Processing "machine_variable" message
+                                                                                                                                                 [21:34:57] Processing "machine_variable" message
+                                                                                                                                                               [21:34:57] Processing "machine_variable" message
+                                                                                                                                                  [21:34:57] Processing "machine_variable" message
+                                                                                                                                                                [21:34:57] Processing "machine_variable" message
+                                                                                                                                           [21:34:57] Processing "machine_variable" message
+                                                                                                                                                         [21:34:57] Processing "machine_variable" message
+                                                                                                                                         [21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_left_slingshot&value=int:10
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_ll_standup&value=int:10
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_ll_standup&value=int:10
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_lower_super_vuk&value=int:10
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_lower_super_vuk&value=int:10
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+                                                                                                                                    [21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_lr_standup&value=int:4
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_orbit_center&value=int:10
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_orbit_center&value=int:10
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_orbit_left&value=int:10
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_orbit_left&value=int:10
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_plumb_bob_tilt&value=int:10
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_plumb_bob_tilt&value=int:10
+                                                  [21:34:57] Processing "machine_variable" message
+                                                                                                                                    [21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_pop_bottom&value=int:7
+[21:34:57] Processing "machine_variable" messagew message: machine_variable?name=audits_missing_switches_s_pop_left&value=int:10
+om&value=int:7
+:10
+s_missing_switches_s_orbit
+e
+m&value=int:7
+age
+s_missing_switches_s_orbit_left&value=int:10
+                                                                                                                 [21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_pop_left&value=int:10
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_pop_right&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received ra
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_pop_right&value=int:10
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_right_coin_slot&value=int:10
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_right_coin_slot&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_right_inlane&value=int:4
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_right_inlane&value=int:4
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_right_outlane&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_right_outlane&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_right_ramp_enter&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_right_ramp_enter&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_right_ramp_exit&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_right_ramp_exit&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_right_ramp_standup_left&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_right_ramp_standup_left&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_right_ramp_standup_right&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_right_ramp_standup_right&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_right_slingshot&value=int:4
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_right_slingshot&value=int:4
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_rl_standup&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_rl_standup&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_rr_standup&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_rr_standup&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_shark_scoop&value=int:4
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_shark_scoop&value=int:4
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_slamtilt&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_slamtilt&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_spinner&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_spinner&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_start_btn&value=int:1
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_start_btn&value=int:1
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_start_btn_JUNK&value=int:10
+
+[21:34:57] Processing "machine_variable" message
+e=int:7
+age
+s_missing_switches_s_orbit_left&value=int:10
+                                                                             [21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_start_btn_JUNK&value=int:10
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_top_rollover_left&value=int:10
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_top_rollover_left&value=int:10
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_top_rollover_mid&value=int:10
+
+[21:34:57] Processing "machine_variable" message
+int:7
+age
+s_missing_switches_s_orbit_left&value=int:10
+                                                                                 [21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_top_rollover_mid&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_top_rollover_right&value=int:10
+
+[21:34:57] Processing "machine_variable" message
+t:7
+age
+s_missing_switches_s_orbit_left&value=int:10
+                                                                                     [21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_top_rollover_right&value=int:10
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" messagew message: machine_variable?name=audits_missing_switches_s_trough2&value=int:2
+llover_right&value=int:10
+cessing "machine_var
+b
+e" message
+t:7
+age
+s_missing_switches_s_orbit_left&value=int:10
+                                                                                                              [21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_trough2&value=int:2
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_trough3&value=int:2
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_trough3&value=int:2
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_trough4&value=int:1
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_trough4&value=int:1
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_trough5&value=int:1
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_trough5&value=int:1
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_under_playfield_ramp_enter&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_under_playfield_ramp_enter&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_upper_ball_launch&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_upper_ball_launch&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_upper_right_shark_rollover&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_upper_right_shark_rollover&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_upper_vuk&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_upper_vuk&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_vuk_left&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_vuk_left&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?json={"name": "audits_player_score", "value": {"average": 0, "top": [], "total": 0}}
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?json={"name": "audits_player_score", "value": {"average": 0, "top": [], "total": 0}}
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_016&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_016&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_017&value=int:0
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_017&value=int:0
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_018&value=int:0
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_018&value=int:0
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_08&value=int:0
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_08&value=int:0
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_09&value=int:0
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_09&value=int:0
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_1-0-38&value=int:0
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_1-0-38&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_1-0-39&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_1-0-39&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_2bank_bottom&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_2bank_bottom&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_3bank_left&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_3bank_left&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_3bank_mid&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_3bank_mid&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_3bank_right&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_3bank_right&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_46&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_46&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_47&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_47&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_4th_coin&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_4th_coin&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_53&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_53&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_543bank_mid&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_543bank_mid&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_553bank_bot&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_553bank_bot&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_ball_launch_button&value=int:62
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_ball_launch_button&value=int:62
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_ball_launch_button_JUNK&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_ball_launch_button_JUNK&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_center_coin&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_center_coin&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_center_ramp_exit&value=int:0
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_center_ramp_exit&value=int:0
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_center_ramp_standup&value=int:0
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_center_ramp_standup&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_extra_ball&value=int:0
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_extra_ball&value=int:0
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_flipper_left&value=int:21
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_flipper_left&value=int:21
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_flipper_right&value=int:34
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_flipper_right&value=int:34
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_junk3&value=int:0
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_junk3&value=int:0
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_junk4&value=int:0
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_junk4&value=int:0
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_junk5&value=int:0
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_junk5&value=int:0
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_junk_1&value=int:0
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_junk_1&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_junk_2&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_junk_2&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_left_coin&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_left_coin&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_left_inlane&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_left_inlane&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_left_orbit_rollover&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_left_orbit_rollover&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_left_outlane&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_left_outlane&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_left_ramp_enter&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_left_ramp_enter&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_left_ramp_exit&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_left_ramp_exit&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_left_ramp_standup_left&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_left_ramp_standup_left&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_left_ramp_standup_right&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_left_ramp_standup_right&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_left_return_lane&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_left_return_lane&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_left_slingshot&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_left_slingshot&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_ll_standup&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_ll_standup&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_lower_super_vuk&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_lower_super_vuk&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_lr_standup&value=int:1
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_lr_standup&value=int:1
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_orbit_center&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_orbit_center&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_orbit_left&value=int:0
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_orbit_left&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_plumb_bob_tilt&value=int:0
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_plumb_bob_tilt&value=int:0
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_pop_bottom&value=int:2
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_pop_bottom&value=int:2
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_pop_left&value=int:0
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_pop_left&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_pop_right&value=int:0
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_pop_right&value=int:0
+[21:34:57] Processing "machine_variable" message
+                                                                                                                                 [21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_right_coin_slot&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_right_inlane&value=int:3
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_right_inlane&value=int:3
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_right_outlane&value=int:0
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_right_outlane&value=int:0
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_right_ramp_enter&value=int:0
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_right_ramp_enter&value=int:0
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+                                                                                                                                 [21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_right_ramp_exit&value=int:0
+[21:34:57] Processing "machine_variable" message
+                                                                                                                                         [21:34:57] Processing "machine_variable" message
+                                                                                                                                                       [21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_right_ramp_standup_right&value=int:0
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_right_ramp_standup_right&value=int:0
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_right_slingshot&value=int:2
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_right_slingshot&value=int:2
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_rl_standup&value=int:0
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_rl_standup&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_rr_standup&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_rr_standup&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_shark_scoop&value=int:2
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_shark_scoop&value=int:2
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_shooter_lane&value=int:49
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_shooter_lane&value=int:49
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_slamtilt&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_slamtilt&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_spinner&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_spinner&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_start_btn&value=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_start_btn&value=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_start_btn_JUNK&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_start_btn_JUNK&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_top_rollover_left&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_top_rollover_left&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_top_rollover_mid&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_top_rollover_mid&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_top_rollover_right&value=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_top_rollover_right&value=int:0
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_trough1&value=int:171
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_trough1&value=int:171
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_trough2&value=int:9
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_trough2&value=int:9
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_trough3&value=int:12
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_trough3&value=int:12
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_trough4&value=int:14
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_trough4&value=int:14
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_trough5&value=int:11
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_trough5&value=int:11
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_under_playfield_ramp_enter&value=int:0
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_under_playfield_ramp_enter&value=int:0
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_upper_ball_launch&value=int:0
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_upper_ball_launch&value=int:0
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_upper_right_shark_rollover&value=int:0
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+                                                                                                                                                          [21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_upper_vuk&value=int:0
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_upper_vuk&value=int:0
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_vuk_left&value=int:0
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_vuk_left&value=int:0
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: settings?json={"settings": [["brightness", "Brightness", 100, "brightness", 1.0, {"0.25": "25%", "0.5": "50%", "0.75": "75%", "1.0": "100% (default)"}, "standard"], ["flipper_power", "Flipper power", 1000, "flipper_power", 1.0, {"0.8": "Weak", "1.0": "Normal (default)", "1.2": "Strong"}, "standard"]]}
+
+                                                  [21:34:57] Processing "machine_variable" message
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "settings" message: settings?json={"settings": [["brightness", "Brightness", 100, "brightness", 1.0, {"0.25": "25%", "0.5": "50%", "0.75": "75%", "1.0": "100% (default)"}, "standard"], ["flipper_power", "Flipper power", 1000, "flipper_power", 1.0, {"0.8": "Weak", "1.0": "Normal (default)", "1.2": "Strong"}, "standard"]]}
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: settings?json={"settings": []}
+
+[21:34:57] Processing "machine_variable" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "settings" message: settings?json={"settings": []}
+                                          [21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: settings?json={"settings": []}
+
+[21:34:57] Processing "settings" message
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "settings" message: settings?json={"settings": []}
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: settings?json={"settings": []}
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "settings" message: settings?json={"settings": []}
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: settings?json={"settings": []}
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "settings" message: settings?json={"settings": []}
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: mode_list?json={"running_modes": []}
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "mode_list" message: mode_list?json={"running_modes": []}
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: mode_start?name=attract&priority=int:10
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "mode_start" message: mode_start?name=attract&priority=int:10
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: mode_list?json={"running_modes": [["attract", 10]]}
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "mode_list" message: mode_list?json={"running_modes": [["attract", 10]]}
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_shooter_lane&state=int:0
+
+[21:34:57] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_shooter_lane&state=int:0
+[21:34:57] Processing "settings" message
+[21:34:57] Processing "settings" message
+[21:34:57] Processing "settings" message
+[21:34:57] Processing "mode_list" message
+[21:34:57] Unknown BCP message 'mode_list' (no message handler set): mode_list?json={"running_modes": []}
+[21:34:57] Processing "mode_start" message
+[21:34:57] Processing "mode_list" message
+[21:34:57] Unknown BCP message 'mode_list' (no message handler set): mode_list?json={"running_modes": [["attract", 10]]}
+[21:34:57] Processing "switch" message
+[21:35:10] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a1
+
+[21:35:10] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:1
+
+[21:35:10] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:1
+[21:35:10] Processing "switch" message
+[21:35:10] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a0
+
+[21:35:10] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:0
+
+[21:35:10] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:0
+[21:35:10] Processing "switch" message
+[21:35:12] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a1
+
+[21:35:12] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:1
+
+[21:35:12] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:1
+[21:35:12] Processing "switch" message
+[21:35:12] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a0
+
+[21:35:12] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:0
+
+[21:35:12] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:0
+[21:35:12] Processing "switch" message
+[21:35:13] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a1
+
+[21:35:13] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:1
+
+[21:35:13] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:1
+[21:35:13] Processing "switch" message
+[21:35:13] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a0
+
+[21:35:13] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:0
+
+[21:35:13] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:0
+[21:35:13] Processing "switch" message
+[21:35:14] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a1
+
+[21:35:14] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:1
+
+[21:35:14] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:1
+[21:35:14] Processing "switch" message
+[21:35:14] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a0
+
+[21:35:14] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:0
+
+[21:35:14] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:0
+[21:35:14] Processing "switch" message
+[21:35:14] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a1
+
+[21:35:14] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:1
+
+[21:35:14] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:1
+[21:35:14] Processing "switch" message
+[21:35:14] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a0
+
+[21:35:14] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:0
+
+[21:35:14] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:0
+[21:35:14] Processing "switch" message
+[21:35:14] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a1
+
+[21:35:14] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:1
+
+[21:35:14] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:1
+[21:35:14] Processing "switch" message
+[21:35:14] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a0
+
+[21:35:14] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:0
+
+[21:35:14] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:0
+[21:35:14] Processing "switch" message
+[21:35:15] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a1
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_3bank_right&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_46&value=int:1
+[21:35:15] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:1
+
+[21:35:15] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:1
+[21:35:15] Processing "switch" message
+[21:35:15] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a0
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_46&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_47&value=int:1
+[21:35:15] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:0
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_47&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_4th_coin&value=int:1
+[21:35:15] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:0
+[21:35:15] Processing "switch" message
+[21:35:16] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a1
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_4th_coin&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_53&value=int:1
+[21:35:16] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:1
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_53&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_543bank_mid&value=int:1
+[21:35:16] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:1
+[21:35:16] Processing "switch" message
+[21:35:16] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a0
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_543bank_mid&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_553bank_bot&value=int:1
+[21:35:16] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:0
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_553bank_bot&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_ball_launch_button_JUNK&value=int:1
+[21:35:16] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:0
+[21:35:16] Processing "switch" message
+[21:35:18] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a1
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_ball_launch_button_JUNK&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_center_coin&value=int:1
+[21:35:18] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:1
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_center_coin&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_center_ramp_exit&value=int:1
+[21:35:18] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:1
+[21:35:18] Processing "switch" message
+[21:35:18] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a0
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_center_ramp_exit&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_center_ramp_standup&value=int:1
+[21:35:19] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:0
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_center_ramp_standup&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_extra_ball&value=int:1
+[21:35:19] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:0
+[21:35:19] Processing "switch" message
+[21:35:19] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a1
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_extra_ball&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_junk3&value=int:1
+[21:35:19] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:1
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_junk3&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_junk4&value=int:1
+[21:35:19] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:1
+[21:35:19] Processing "switch" message
+[21:35:19] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a0
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_junk4&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_junk5&value=int:1
+[21:35:19] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:0
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_junk5&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_junk_1&value=int:1
+[21:35:19] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:0
+[21:35:19] Processing "switch" message
+[21:35:19] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a1
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_junk_1&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_junk_2&value=int:1
+[21:35:19] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:1
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_junk_2&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_left_coin&value=int:1
+[21:35:19] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:1
+[21:35:19] Processing "switch" message
+[21:35:19] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a0
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_left_coin&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_left_inlane&value=int:1
+[21:35:19] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:0
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_left_inlane&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_left_orbit_rollover&value=int:1
+[21:35:19] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:0
+[21:35:20] Processing "switch" message
+[21:35:20] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a1
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_left_orbit_rollover&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_left_outlane&value=int:1
+[21:35:20] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:1
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_left_outlane&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_left_ramp_enter&value=int:1
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_left_ramp_enter&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_left_ramp_exit&value=int:1
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_left_ramp_exit&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_left_ramp_standup_left&value=int:1
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_left_ramp_standup_left&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_left_ramp_standup_right&value=int:1
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_left_ramp_standup_right&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_left_return_lane&value=int:1
-
-                                                  [16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_left_return_lane&value=int:1
-[16:43:21] Processing "machine_variable" message
-                                                                                                                                        [16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_left_slingshot&value=int:1
-[16:43:21] Processing "machine_variable" message
-                                                                                                                                    [16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_ll_standup&value=int:1
-[16:43:21] Processing "machine_variable" messagew message: machine_variable?name=audits_missing_switches_s_lower_super_vuk&value=int:1
-
-e=int:1
-:1
-
-int:1
--21-16-42-20-mpf-CrowPC.lo
-e=int:1
-:1
-
-ersion%3A%206%2C%20BCP%20version%3A1.1
-                                                                                                                                    [16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_lower_super_vuk&value=int:1
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_lr_standup&value=int:1
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_lr_standup&value=int:1
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_orbit_center&value=int:1
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_orbit_center&value=int:1
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_orbit_left&value=int:1
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_orbit_left&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_plumb_bob_tilt&value=int:1
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_plumb_bob_tilt&value=int:1
-
-ersion%3A%206%2C%20BCP%20version%3A1.1
-        [16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_pop_left&value=int:1
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_pop_left&value=int:1
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_pop_right&value=int:1
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_pop_right&value=int:1
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_right_coin_slot&value=int:1
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_right_coin_slot&value=int:1
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_right_outlane&value=int:1
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_right_outlane&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_right_ramp_enter&value=int:1
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_right_ramp_enter&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_right_ramp_exit&value=int:1
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_right_ramp_exit&value=int:1
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_right_ramp_standup_left&value=int:1
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_right_ramp_standup_left&value=int:1
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_right_ramp_standup_right&value=int:1
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_right_ramp_standup_right&value=int:1
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-                                                                                                                                    [16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_rl_standup&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_rr_standup&value=int:1
+[21:35:20] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:1
+[21:35:20] Processing "switch" message
+[21:35:20] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a0
 
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_rr_standup&value=int:1
-[16:43:21] Processing "machine_variable" message
-                                                                                                                                  [16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_slamtilt&value=int:1
-[16:43:21] Processing "machine_variable" messagew message: machine_variable?name=audits_missing_switches_s_spinner&value=int:1
-ilt&value=int:1
+[21:35:20] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:0
 
-&value=int:1
-_switches_s_plu
+[21:35:20] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:0
+[21:35:20] Processing "switch" message
+[21:35:20] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a1
 
-t&value=int:1
+[21:35:20] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:1
 
-1
+[21:35:20] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:1
+[21:35:20] Processing "switch" message
+[21:35:20] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a0
 
+[21:35:20] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:0
 
-ersion%3A%206%2C%20BCP%20version%3A1.1
-                                                                                                                  [16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_spinner&value=int:1
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_start_btn_JUNK&value=int:1
-
-                                                  [16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_start_btn_JUNK&value=int:1
-[16:43:21] Processing "machine_variable" message
-                                                                                                                                           [16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_top_rollover_left&value=int:1
-[16:43:21] Processing "machine_variable" messagew message: machine_variable?name=audits_missing_switches_s_top_rollover_mid&value=int:1
-eft&value=int:1
-int:1
-_switches_s_plu
-
-ob_ti
-
-t&value=int:1
-rsion%3A%206%2C%20BCP%20version%3A1.1
-                                                                                                                                    [16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_top_rollover_mid&value=int:1
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_top_rollover_right&value=int:1
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_top_rollover_right&value=int:1
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_under_playfield_ramp_enter&value=int:1
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_under_playfield_ramp_enter&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_upper_ball_launch&value=int:1
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_upper_ball_launch&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_upper_right_shark_rollover&value=int:1
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_upper_right_shark_rollover&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_upper_vuk&value=int:1
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_upper_vuk&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_missing_switches_s_vuk_left&value=int:1
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_missing_switches_s_vuk_left&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?json={"name": "audits_player_score", "value": {"average": 0, "top": [], "total": 0}}
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?json={"name": "audits_player_score", "value": {"average": 0, "top": [], "total": 0}}
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_016&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_016&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_017&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_017&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_018&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_018&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_08&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_08&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_09&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_09&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_1-0-38&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_1-0-38&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_1-0-39&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_1-0-39&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_2bank_bottom&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_2bank_bottom&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_3bank_left&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_3bank_left&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_3bank_mid&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_3bank_mid&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_3bank_right&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_3bank_right&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_46&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_46&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_47&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_47&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_4th_coin&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_4th_coin&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_53&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_53&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_543bank_mid&value=int:0
-
-                                                  [16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_543bank_mid&value=int:0
-[16:43:21] Processing "machine_variable" message
-m
-6:43:21] BcpServer: >>>>>>>>>>>>>> Received "machi[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_553bank_bot&value=int:0
-                                                  [16:43:21] BcpServer: >>>>>>>>>>>>>> Received ra message: machine_variable?name=audits_switches_s_ball_launch_button&value=int:1
-e=int:0
-
-verage": 0, "top": [], "total": 0}}
-
-
-essage
-&value=int:1
-rsion%3A%206%2C%20BCP%20version%3A1.1
-                                                                                                                        [16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_ball_launch_button&value=int:1
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_ball_launch_button_JUNK&value=int:0
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_ball_launch_button_JUNK&value=int:0
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_center_coin&value=int:0
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_center_coin&value=int:0
-                                                  [16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_center_ramp_exit&value=int:0
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_center_ramp_exit&value=int:0
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_center_ramp_standup&value=int:0
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_center_ramp_standup&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_extra_ball&value=int:0
-
-p
-standup&value=int:0
-aw message: machine_variable?name=audits_switches_s_center_ramp_standup&value=int:0
-
-n%3A1.1
-        [16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_extra_ball&value=int:0
-[16:43:21] Processing "machine_variable" message
-.1
-                                                                                                                          [16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_flipper_left&value=int:1
-[16:43:21] Processing "machine_variable" message
-
-6:43:21] BcpServer: >>>>>>>>>>>>>> Received "machi[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_flipper_right&value=int:1
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_junk3&value=int:0
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_junk3&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_junk4&value=int:0
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_junk4&value=int:0
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_junk5&value=int:0
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_junk5&value=int:0
-                                                  [16:43:21] Processing "machine_variable" message
-                                                                                                                        [16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_junk_1&value=int:0
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-m
-6:43:21] BcpServer: >>>>>>>>>>>>>> Received "machi[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_junk_2&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_left_coin&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_left_coin&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_left_inlane&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_left_inlane&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_left_orbit_rollover&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_left_orbit_rollover&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_left_outlane&value=int:0
+[21:35:20] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:0
+[21:35:20] Processing "switch" message
+[21:35:24] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a1
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_left_outlane&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_left_ramp_enter&value=int:0
+[21:35:24] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:1
 
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_left_ramp_enter&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_left_ramp_exit&value=int:0
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_left_ramp_exit&value=int:0
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_left_ramp_standup_left&value=int:0
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_left_ramp_standup_left&value=int:0
-[16:43:21] Processing "machine_variable" message
-enter_ramp_standup&value=int:0
-
-n%3A1.1
-                                                                                                            [16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_left_ramp_standup_right&value=int:0
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_left_ramp_standup_right&value=int:0
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_left_return_lane&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_left_return_lane&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_left_slingshot&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_left_slingshot&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_ll_standup&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_ll_standup&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_lower_super_vuk&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_lower_super_vuk&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_lr_standup&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_lr_standup&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_orbit_center&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_orbit_center&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_orbit_left&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_orbit_left&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_plumb_bob_tilt&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_plumb_bob_tilt&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_pop_bottom&value=int:1
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_pop_bottom&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_pop_left&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_pop_left&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_pop_right&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_pop_right&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_right_coin_slot&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_right_coin_slot&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_right_inlane&value=int:2
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_right_inlane&value=int:2
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_right_outlane&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_right_outlane&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_right_ramp_enter&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_right_ramp_enter&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_right_ramp_exit&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_right_ramp_exit&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_right_ramp_standup_left&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_right_ramp_standup_left&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_right_ramp_standup_right&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_right_ramp_standup_right&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_right_slingshot&value=int:1
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_right_slingshot&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_rl_standup&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_rl_standup&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_rr_standup&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_rr_standup&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_shark_scoop&value=int:1
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_shark_scoop&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_shooter_lane&value=int:1
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_shooter_lane&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_slamtilt&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_spinner&value=int:0
-
-t&value=int:0
-                                                  [16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_spinner&value=int:0
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_spinner&value=int:0
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_start_btn&value=int:1
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-                                                                                                                                         [16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_start_btn_JUNK&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_start_btn_JUNK&value=int:0
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_top_rollover_left&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_top_rollover_left&value=int:0
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_top_rollover_mid&value=int:0
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_top_rollover_mid&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_top_rollover_right&value=int:0
-
-                                                  [16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_top_rollover_right&value=int:0
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_trough1&value=int:1
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_trough1&value=int:1
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_trough2&value=int:1
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_trough2&value=int:1
-[16:43:21] Processing "machine_variable" message
-[16:43:21] Processing "machine_variable" message
-                                                                                                                         [16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_trough3&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_trough4&value=int:1
-
-                                                  [16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_trough4&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_trough5&value=int:1
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_trough5&value=int:1
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_under_playfield_ramp_enter&value=int:0
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_under_playfield_ramp_enter&value=int:0
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_upper_ball_launch&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_upper_ball_launch&value=int:0
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_upper_right_shark_rollover&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_upper_right_shark_rollover&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_upper_vuk&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_upper_vuk&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: machine_variable?name=audits_switches_s_vuk_left&value=int:0
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "machine_variable" message: machine_variable?name=audits_switches_s_vuk_left&value=int:0
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: settings?json={"settings": [["brightness", "Brightness", 100, "brightness", 1.0, {"0.25": "25%", "0.5": "50%", "0.75": "75%", "1.0": "100% (default)"}, "standard"], ["flipper_power", "Flipper power", 1000, "flipper_power", 1.0, {"0.8": "Weak", "1.0": "Normal (default)", "1.2": "Strong"}, "standard"]]}
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "settings" message: settings?json={"settings": [["brightness", "Brightness", 100, "brightness", 1.0, {"0.25": "25%", "0.5": "50%", "0.75": "75%", "1.0": "100% (default)"}, "standard"], ["flipper_power", "Flipper power", 1000, "flipper_power", 1.0, {"0.8": "Weak", "1.0": "Normal (default)", "1.2": "Strong"}, "standard"]]}
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: settings?json={"settings": []}
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "settings" message: settings?json={"settings": []}
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: settings?json={"settings": []}
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "settings" message: settings?json={"settings": []}
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: settings?json={"settings": []}
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "settings" message: settings?json={"settings": []}
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: settings?json={"settings": []}
-
-[16:43:21] Processing "machine_variable" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "settings" message: settings?json={"settings": []}
-[16:43:21] Processing "settings" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: mode_list?json={"running_modes": []}
-
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "mode_list" message: mode_list?json={"running_modes": []}
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: mode_start?name=attract&priority=int:10
-
-[16:43:21] Processing "settings" message
-                                                                                                             [16:43:21] Processing "settings" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received raw message: mode_list?json={"running_modes": [["attract", 10]]}
-
-[16:43:21] Processing "settings" message
-[16:43:21] Processing "settings" message
-[16:43:21] Processing "mode_list" message
-[16:43:21] BcpServer: >>>>>>>>>>>>>> Received "mode_list" message: mode_list?json={"running_modes": [["attract", 10]]}
-                                                                                                           [16:43:21] Processing "mode_start" message
-[16:43:21] Processing "mode_list" message
-[16:43:21] Unknown BCP message 'mode_list' (no message handler set): mode_list?json={"running_modes": [["attract", 10]]}
-[16:47:55] BcpServer: Editor stopping - shutting down BCP Server
-[16:47:55] BcpServer: Close start
-[16:47:55] BcpServer: <<<<<<<<<<<<<< Sending "goodbye" message: goodbye
-
-[16:47:55] BcpServer: HandleClientCommunications thread finish
-[16:47:55] BcpServer: Closing TCP/Socket client
-[16:47:55] BcpServer: Close finished
+[21:35:24] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:1
+[21:35:24] Processing "switch" message
+[21:35:24] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a0
+
+[21:35:24] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:0
+
+[21:35:24] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:0
+[21:35:24] Processing "switch" message
+[21:35:25] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a1
+
+[21:35:25] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:1
+
+[21:35:25] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:1
+[21:35:25] Processing "switch" message
+[21:35:25] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a0
+
+[21:35:25] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:0
+
+[21:35:25] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:0
+[21:35:25] Processing "switch" message
+[21:35:25] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a1
+
+[21:35:25] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:1
+
+[21:35:25] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:1
+[21:35:25] Processing "switch" message
+[21:35:25] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a0
+
+[21:35:25] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:0
+
+[21:35:25] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:0
+[21:35:25] Processing "switch" message
+[21:35:26] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a1
+
+[21:35:26] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:1
+
+[21:35:26] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:1
+[21:35:26] Processing "switch" message
+[21:35:26] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a0
+
+[21:35:26] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:0
+
+[21:35:26] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:0
+[21:35:26] Processing "switch" message
+[21:35:27] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a1
+
+[21:35:27] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:1
+
+[21:35:27] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:1
+[21:35:27] Processing "switch" message
+[21:35:27] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a0
+
+[21:35:27] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:0
+
+[21:35:27] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:0
+[21:35:27] Processing "switch" message
+[21:35:29] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a1
+
+[21:35:29] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:1
+
+[21:35:29] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:1
+[21:35:29] Processing "switch" message
+[21:35:29] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a0
+
+[21:35:29] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:0
+
+[21:35:29] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:0
+[21:35:29] Processing "switch" message
+[21:35:40] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_trough1&state=int%3a1
+
+[21:35:41] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_trough2&state=int%3a1
+
+[21:35:41] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_trough3&state=int%3a1
+
+[21:35:41] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_trough4&state=int%3a1
+
+[21:35:41] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_trough5&state=int%3a1
+
+[21:35:42] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_trough1&state=int%3a0
+
+[21:35:42] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_trough1&state=int:0
+
+[21:35:42] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_trough1&state=int:0
+[21:35:42] Processing "switch" message
+[21:35:42] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_trough2&state=int%3a0
+
+[21:35:42] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_trough2&state=int:0
+
+[21:35:42] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_trough2&state=int:0
+[21:35:42] Processing "switch" message
+[21:35:42] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_trough3&state=int%3a0
+
+[21:35:42] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_trough3&state=int:0
+
+[21:35:42] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_trough3&state=int:0
+[21:35:42] Processing "switch" message
+[21:35:44] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_trough1&state=int%3a1
+
+[21:35:44] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_trough1&state=int:1
+
+[21:35:44] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_trough1&state=int:1
+[21:35:44] Processing "switch" message
+[21:35:44] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_trough2&state=int%3a1
+
+[21:35:44] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_trough2&state=int:1
+
+[21:35:44] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_trough2&state=int:1
+[21:35:44] Processing "switch" message
+[21:35:44] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_trough3&state=int%3a1
+
+[21:35:44] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_trough3&state=int:1
+
+[21:35:44] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_trough3&state=int:1
+[21:35:44] Processing "switch" message
+[21:35:46] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a1
+
+[21:35:46] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:1
+
+[21:35:46] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:1
+[21:35:46] Processing "switch" message
+[21:35:46] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a0
+
+[21:35:46] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:0
+
+[21:35:46] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:0
+[21:35:46] Processing "switch" message
+[21:35:47] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a1
+
+[21:35:47] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:1
+
+[21:35:47] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:1
+[21:35:47] Processing "switch" message
+[21:35:47] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a0
+
+[21:35:47] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:0
+
+[21:35:47] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:0
+[21:35:47] Processing "switch" message
+[21:35:47] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a1
+
+[21:35:47] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:1
+
+[21:35:47] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:1
+[21:35:47] Processing "switch" message
+[21:35:47] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a0
+
+[21:35:47] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:0
+
+[21:35:47] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:0
+[21:35:47] Processing "switch" message
+[21:35:47] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a1
+
+[21:35:47] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:1
+
+[21:35:47] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:1
+[21:35:47] Processing "switch" message
+[21:35:47] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a1
+
+[21:35:47] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a0
+
+[21:35:47] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:0
+
+[21:35:47] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:0
+[21:35:47] Processing "switch" message
+[21:35:47] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a0
+
+[21:35:48] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a1
+
+[21:35:48] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:1
+
+[21:35:48] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:1
+[21:35:48] Processing "switch" message
+[21:35:48] BcpServer: <<<<<<<<<<<<<< Sending "switch" message: switch?name=s_start_btn&state=int%3a0
+
+[21:35:48] BcpServer: >>>>>>>>>>>>>> Received raw message: switch?name=s_start_btn&state=int:0
+
+[21:35:48] BcpServer: >>>>>>>>>>>>>> Received "switch" message: switch?name=s_start_btn&state=int:0
+[21:35:48] Processing "switch" message
+[21:35:50] BcpServer: <<<<<<<<<<<<<< Sending "trigger" message: trigger?name=c_flipper_left
+
+[21:35:50] BcpServer: <<<<<<<<<<<<<< Sending "trigger" message: trigger?name=c_flipper_right
+
+[21:35:50] BcpServer: <<<<<<<<<<<<<< Sending "trigger" message: trigger?name=c_flipper_upper_right
+
+[21:35:50] BcpServer: <<<<<<<<<<<<<< Sending "trigger" message: trigger?name=c_flipper_left
+
+[21:35:50] BcpServer: <<<<<<<<<<<<<< Sending "trigger" message: trigger?name=c_trough_upkicker
+
+[21:35:51] BcpServer: <<<<<<<<<<<<<< Sending "trigger" message: trigger?name=c_3bank_reset
+
+[21:35:51] BcpServer: <<<<<<<<<<<<<< Sending "trigger" message: trigger?name=c_ctrl_gate_left
+
+[21:35:51] BcpServer: <<<<<<<<<<<<<< Sending "trigger" message: trigger?name=c_trough_upkicker
+
+[21:35:51] BcpServer: <<<<<<<<<<<<<< Sending "trigger" message: trigger?name=c_ctrl_gate_right
+
+[21:35:51] BcpServer: <<<<<<<<<<<<<< Sending "trigger" message: trigger?name=c_ctrl_gate_right
+
+[21:35:51] BcpServer: <<<<<<<<<<<<<< Sending "trigger" message: trigger?name=c_vuk_left
+
+[21:35:51] BcpServer: <<<<<<<<<<<<<< Sending "trigger" message: trigger?name=c_auto_launch
+
+[21:35:51] BcpServer: <<<<<<<<<<<<<< Sending "trigger" message: trigger?name=c_vuk_left
+
+[21:35:51] BcpServer: <<<<<<<<<<<<<< Sending "trigger" message: trigger?name=c_right_slingshot
+
+[21:35:52] BcpServer: <<<<<<<<<<<<<< Sending "trigger" message: trigger?name=c_auto_launch
+

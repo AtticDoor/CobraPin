@@ -262,17 +262,18 @@
       }
     },
     "org.visualpinball.engine.missionpinball": {
-      "version": "file:C:/Users/R67en/Downloads/VisualPinball.Engine.Mpf-master/VisualPinball.Engine.Mpf-master",
+      "version": "0.0.1-preview.39",
       "depth": 0,
-      "source": "local",
+      "source": "registry",
       "dependencies": {
-        "org.visualpinball.engine.unity": "0.0.1-preview.260",
+        "org.visualpinball.engine.unity": "0.0.1-preview.119",
         "com.unity.textmeshpro": "5.0.0",
         "com.unity.nuget.newtonsoft-json": "3.2.1"
-      }
+      },
+      "url": "https://registry.visualpinball.org"
     },
     "org.visualpinball.engine.unity": {
-      "version": "0.0.1-preview.260",
+      "version": "0.0.1-preview.270",
       "depth": 0,
       "source": "registry",
       "dependencies": {
@@ -292,13 +293,13 @@
       "url": "https://registry.visualpinball.org"
     },
     "org.visualpinball.engine.unity.hdrp": {
-      "version": "0.0.1-preview.332",
+      "version": "0.0.1-preview.343",
       "depth": 0,
       "source": "registry",
       "dependencies": {
         "com.unity.render-pipelines.high-definition": "17.5.0",
         "com.unity.render-pipelines.high-definition-config": "17.5.0",
-        "org.visualpinball.engine.unity": "0.0.1-preview.260",
+        "org.visualpinball.engine.unity": "0.0.1-preview.270",
         "org.visualpinball.unity.assets": "0.0.1-preview.19"
       },
       "url": "https://registry.visualpinball.org"

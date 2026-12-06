@@ -37,6 +37,7 @@ modes:
 
 config:
   - config_coils.yaml
+  - config_coil_test.yaml
   - config_events.yaml
   # - config_keyboard.yaml  # removed: deprecated in MPF 0.81 (use gmc.cfg instead)
   - config_lights.yaml  

@@ -1,71 +1,83 @@
 events:
   game_ended: 0
-  game_started: 1
+  game_started: 10
 missing_switches:
-  s_016: 1
-  s_017: 1
-  s_018: 1
-  s_08: 1
-  s_09: 1
-  s_1-0-38: 1
-  s_1-0-39: 1
-  s_2bank_bottom: 1
-  s_3bank_left: 1
-  s_3bank_mid: 1
-  s_3bank_right: 1
-  s_46: 1
-  s_47: 1
-  s_4th_coin: 1
-  s_53: 1
-  s_543bank_mid: 1
-  s_553bank_bot: 1
-  s_ball_launch_button_JUNK: 1
-  s_center_coin: 1
-  s_center_ramp_exit: 1
-  s_center_ramp_standup: 1
-  s_extra_ball: 1
-  s_junk3: 1
-  s_junk4: 1
-  s_junk5: 1
-  s_junk_1: 1
-  s_junk_2: 1
-  s_left_coin: 1
-  s_left_inlane: 1
-  s_left_orbit_rollover: 1
-  s_left_outlane: 1
-  s_left_ramp_enter: 1
-  s_left_ramp_exit: 1
-  s_left_ramp_standup_left: 1
-  s_left_ramp_standup_right: 1
-  s_left_return_lane: 1
-  s_left_slingshot: 1
-  s_ll_standup: 1
-  s_lower_super_vuk: 1
-  s_lr_standup: 1
-  s_orbit_center: 1
-  s_orbit_left: 1
-  s_plumb_bob_tilt: 1
-  s_pop_left: 1
-  s_pop_right: 1
-  s_right_coin_slot: 1
-  s_right_outlane: 1
-  s_right_ramp_enter: 1
-  s_right_ramp_exit: 1
-  s_right_ramp_standup_left: 1
-  s_right_ramp_standup_right: 1
-  s_rl_standup: 1
-  s_rr_standup: 1
-  s_slamtilt: 1
-  s_spinner: 1
-  s_start_btn_JUNK: 1
-  s_top_rollover_left: 1
-  s_top_rollover_mid: 1
-  s_top_rollover_right: 1
-  s_under_playfield_ramp_enter: 1
-  s_upper_ball_launch: 1
-  s_upper_right_shark_rollover: 1
-  s_upper_vuk: 1
-  s_vuk_left: 1
+  s_016: 10
+  s_017: 10
+  s_018: 10
+  s_08: 10
+  s_09: 10
+  s_1-0-38: 10
+  s_1-0-39: 10
+  s_2bank_bottom: 10
+  s_3bank_left: 10
+  s_3bank_mid: 10
+  s_3bank_right: 10
+  s_46: 10
+  s_47: 10
+  s_4th_coin: 10
+  s_53: 10
+  s_543bank_mid: 10
+  s_553bank_bot: 10
+  s_ball_launch_button: 3
+  s_ball_launch_button_JUNK: 10
+  s_center_coin: 10
+  s_center_ramp_exit: 10
+  s_center_ramp_standup: 10
+  s_extra_ball: 10
+  s_flipper_left: 4
+  s_flipper_right: 4
+  s_junk3: 10
+  s_junk4: 10
+  s_junk5: 10
+  s_junk_1: 10
+  s_junk_2: 10
+  s_left_coin: 10
+  s_left_inlane: 10
+  s_left_orbit_rollover: 10
+  s_left_outlane: 10
+  s_left_ramp_enter: 10
+  s_left_ramp_exit: 10
+  s_left_ramp_standup_left: 10
+  s_left_ramp_standup_right: 10
+  s_left_return_lane: 10
+  s_left_slingshot: 10
+  s_ll_standup: 10
+  s_lower_super_vuk: 10
+  s_lr_standup: 4
+  s_orbit_center: 10
+  s_orbit_left: 10
+  s_plumb_bob_tilt: 10
+  s_pop_bottom: 7
+  s_pop_left: 10
+  s_pop_right: 10
+  s_right_coin_slot: 10
+  s_right_inlane: 4
+  s_right_outlane: 10
+  s_right_ramp_enter: 10
+  s_right_ramp_exit: 10
+  s_right_ramp_standup_left: 10
+  s_right_ramp_standup_right: 10
+  s_right_slingshot: 4
+  s_rl_standup: 10
+  s_rr_standup: 10
+  s_shark_scoop: 4
+  s_slamtilt: 10
+  s_spinner: 10
+  s_start_btn: 1
+  s_start_btn_JUNK: 10
+  s_top_rollover_left: 10
+  s_top_rollover_mid: 10
+  s_top_rollover_right: 10
+  s_trough2: 2
+  s_trough3: 2
+  s_trough4: 1
+  s_trough5: 1
+  s_under_playfield_ramp_enter: 10
+  s_upper_ball_launch: 10
+  s_upper_right_shark_rollover: 10
+  s_upper_vuk: 10
+  s_vuk_left: 10
 player:
   score:
     average: 0
@@ -89,14 +101,14 @@ switches:
   s_53: 0
   s_543bank_mid: 0
   s_553bank_bot: 0
-  s_ball_launch_button: 1
+  s_ball_launch_button: 62
   s_ball_launch_button_JUNK: 0
   s_center_coin: 0
   s_center_ramp_exit: 0
   s_center_ramp_standup: 0
   s_extra_ball: 0
-  s_flipper_left: 1
-  s_flipper_right: 1
+  s_flipper_left: 21
+  s_flipper_right: 34
   s_junk3: 0
   s_junk4: 0
   s_junk5: 0
@@ -114,37 +126,37 @@ switches:
   s_left_slingshot: 0
   s_ll_standup: 0
   s_lower_super_vuk: 0
-  s_lr_standup: 0
+  s_lr_standup: 1
   s_orbit_center: 0
   s_orbit_left: 0
   s_plumb_bob_tilt: 0
-  s_pop_bottom: 1
+  s_pop_bottom: 2
   s_pop_left: 0
   s_pop_right: 0
   s_right_coin_slot: 0
-  s_right_inlane: 2
+  s_right_inlane: 3
   s_right_outlane: 0
   s_right_ramp_enter: 0
   s_right_ramp_exit: 0
   s_right_ramp_standup_left: 0
   s_right_ramp_standup_right: 0
-  s_right_slingshot: 1
+  s_right_slingshot: 2
   s_rl_standup: 0
   s_rr_standup: 0
-  s_shark_scoop: 1
-  s_shooter_lane: 1
+  s_shark_scoop: 2
+  s_shooter_lane: 49
   s_slamtilt: 0
   s_spinner: 0
-  s_start_btn: 1
+  s_start_btn: 10
   s_start_btn_JUNK: 0
   s_top_rollover_left: 0
   s_top_rollover_mid: 0
   s_top_rollover_right: 0
-  s_trough1: 1
-  s_trough2: 1
-  s_trough3: 1
-  s_trough4: 1
-  s_trough5: 1
+  s_trough1: 171
+  s_trough2: 9
+  s_trough3: 12
+  s_trough4: 14
+  s_trough5: 11
   s_under_playfield_ramp_enter: 0
   s_upper_ball_launch: 0
   s_upper_right_shark_rollover: 0

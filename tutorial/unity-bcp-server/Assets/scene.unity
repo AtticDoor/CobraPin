@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 359278742}
   - component: {fileID: 359278741}
   - component: {fileID: 359278740}
+  - component: {fileID: 359278743}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -211,6 +212,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &359278743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 359278739}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d2d766cdb2c3c24093302b3f708e92c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeyboardSwtichTrigger
+  mappings:
+  - key: 115
+    switchName: s_start_btn
+    hold: 1
+    pulseDuration: 0
 --- !u!1 &412320605
 GameObject:
   m_ObjectHideFlags: 0
@@ -405,6 +423,7 @@ GameObject:
   m_Component:
   - component: {fileID: 758678324}
   - component: {fileID: 758678323}
+  - component: {fileID: 758678325}
   m_Layer: 0
   m_Name: Wire Rail
   m_TagString: Untagged
@@ -480,6 +499,18 @@ Transform:
   - {fileID: 412320610}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &758678325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 758678322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cdbde20f73e1bb4789cea46a55d1097, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VisualPinball.Unity::VisualPinball.Unity.DefaultGamelogicEngine
 --- !u!1001 &1363593330
 PrefabInstance:
   m_ObjectHideFlags: 0
