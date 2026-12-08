@@ -9,11 +9,9 @@ config:
 
 variable_player:
   # Direct switch scoring (real hardware)
-  s_pop_bottom_active:
+  s_rl_standup_active:
     score: 100
-  s_pop_left_active:
-    score: 100
-  s_pop_right_active:
+  s_rr_standup_active:
     score: 100
   s_left_slingshot_active:
     score: 10
