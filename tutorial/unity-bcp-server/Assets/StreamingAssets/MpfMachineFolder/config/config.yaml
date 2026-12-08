@@ -16,6 +16,13 @@ bcp:
       required: false
       exit_on_close: false
 
+logging:
+  bcp:
+    console: full
+    file: full
+  BCP:
+    console: full
+    file: full
 
 psus:
   default:
