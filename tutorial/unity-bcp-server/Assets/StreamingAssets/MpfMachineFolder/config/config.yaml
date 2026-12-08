@@ -8,6 +8,7 @@ opp:
   ports: COM4, COM3
 
 bcp:
+  debug: true
   connections:
     local_display:
       host: localhost
@@ -15,14 +16,6 @@ bcp:
       type: mpf.core.bcp.bcp_socket_client.BCPClientSocket
       required: false
       exit_on_close: false
-
-logging:
-  bcp:
-    console: full
-    file: full
-  BCP:
-    console: full
-    file: full
 
 psus:
   default:
