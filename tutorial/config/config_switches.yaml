@@ -27,12 +27,12 @@ switches:
   s_ball_launch_button:
     number: 0-0-26
 
-  s_016:
-    number: 0-0-16
-  s_017:
-    number: 0-0-17
-  s_018:
-    number: 0-0-18
+#  s_016:
+#    number: 0-0-16
+#  s_017:
+#    number: 0-0-17
+#  s_018:
+#    number: 0-0-18
      
      
 #3rd bank ofon connector j3
@@ -45,10 +45,10 @@ switches:
   s_3bank_left:
     number: 1-0-3     
     type: 'NC'      #normally closed
-  s_08:
-    number: 1-0-8     
-  s_09:
-    number: 1-0-9       
+#  s_08:
+#    number: 1-0-8     
+#  s_09:
+#    number: 1-0-9       
   s_rl_standup:
     number: 1-0-10
   s_rr_standup:
@@ -74,10 +74,10 @@ switches:
     number: 1-0-36   
   s_right_slingshot:
     number: 1-0-37 
-  s_1-0-38:
-    number: 1-0-38  
-  s_1-0-39:  
-    number: 1-0-39    
+#  s_1-0-38:
+#    number: 1-0-38  
+#  s_1-0-39:  
+#    number: 1-0-39    
     
  
   s_trough1: #left
@@ -92,10 +92,10 @@ switches:
     number: 1-0-44
   s_shooter_lane:
     number: 1-0-45
-  s_46:
-    number: 1-0-46
-  s_47:
-    number: 1-0-47
+#  s_46:
+#    number: 1-0-46
+#  s_47:
+#    number: 1-0-47
     
  
  
@@ -110,12 +110,12 @@ switches:
     number: 1-0-51
   s_lr_standup:
     number: 1-0-52
-  s_53:
-    number: 1-0-53
-  s_543bank_mid:
-    number: 1-0-54
-  s_553bank_bot:   
-    number: 1-0-55
+#  s_53:
+#    number: 1-0-53
+#  s_543bank_mid:
+#    number: 1-0-54
+#  s_553bank_bot:   
+#    number: 1-0-55
  
  
 #2 0 5 4
@@ -123,22 +123,22 @@ switches:
  
   
 
-  s_plumb_bob_tilt:
-    number: 1-0-95
-  s_4th_coin:
-    number: 1-0-94
-  s_start_btn_JUNK:
-    number: 1-0-93
-  s_right_coin_slot:
-    number: 1-0-92
-  s_center_coin:
-    number: 1-0-91
-  s_left_coin:
-    number: 1-0-90
-  s_slamtilt:
-    number: 1-0-89
-  s_extra_ball:
-    number: 1-0-88
+ # s_plumb_bob_tilt:
+ #   number: 1-0-95
+ # s_4th_coin:
+ #   number: 1-0-94
+ # s_start_btn_JUNK:
+ #   number: 1-0-93
+ # s_right_coin_slot:
+ #   number: 1-0-92
+ # s_center_coin:
+ #   number: 1-0-91
+ # s_left_coin:
+ #   number: 1-0-90
+ # s_slamtilt:
+ #   number: 1-0-89
+ # s_extra_ball:
+ #   number: 1-0-88
  
     
     
@@ -146,12 +146,12 @@ switches:
     number: 1-0-63
   s_left_ramp_exit: 
     number: 1-0-62
-  s_junk_1:  
-    number: 1-0-61
+  #s_junk_1:  
+  #  number: 1-0-61
   s_right_ramp_enter:
     number: 1-0-60
-  s_junk_2: 
-    number: 1-0-59
+  #s_junk_2: 
+  #  number: 1-0-59
   s_right_ramp_exit:
     number: 1-0-58
   s_right_ramp_standup_left:
@@ -164,10 +164,10 @@ switches:
   
   s_left_return_lane:
     number: 1-0-71
-  s_junk3:
-    number: 1-0-70
-  s_junk4:
-    number: 1-0-69
+  #s_junk3:
+  #  number: 1-0-70
+  #s_junk4:
+  #  number: 1-0-69
   s_left_ramp_standup_left:
     number: 1-0-68
   s_left_ramp_standup_right:
