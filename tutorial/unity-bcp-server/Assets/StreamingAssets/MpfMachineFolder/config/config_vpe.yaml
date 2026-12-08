@@ -1,7 +1,7 @@
 #config_version=6
 # VPE / Unity override. Load with: mpf -c config,config_vpe
 # Keeps your OPP hardware config intact for the real machine.
-# Keyboard mappings are in gmc.cfg (MPF 0.81+).
+# Keyboard is re-enabled here so it works while running with -b (no GMC).
 
 hardware:
   platform: virtual
@@ -17,3 +17,6 @@ bcp:
       type: mpf.core.bcp.bcp_socket_client.BCPClientSocket
       required: false
       exit_on_close: false
+
+config:
+  - config_keyboard.yaml
