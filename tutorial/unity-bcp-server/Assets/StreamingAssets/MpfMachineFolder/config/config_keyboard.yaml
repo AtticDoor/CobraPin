@@ -25,8 +25,6 @@ keyboard:
   v:   
     switch: s_ball_launch_button
 
-  b:   
-    switch: s_ball_launch_button_JUNK:
   s:
     switch: s_start_btn
   q:
@@ -56,8 +54,6 @@ keyboard:
   l:
     event: mode_attract_started
 
-
-    
 #TODO: delete this - temporary testing mode
   8:
     event: upsidedown_start
