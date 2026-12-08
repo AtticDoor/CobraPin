@@ -8,6 +8,23 @@ config:
   - base-shots.yaml
 
 variable_player:
+  # Direct switch scoring (real hardware)
+  s_pop_bottom_active:
+    score: 100
+  s_pop_left_active:
+    score: 100
+  s_pop_right_active:
+    score: 100
+  s_left_slingshot_active:
+    score: 10
+  s_right_slingshot_active:
+    score: 10
+  s_shark_scoop_active:
+    score: 500
+  s_left_outlane_active:
+    score: 100
+    some_variable: 1
+
   my_first_shot_my_first_profile_unlit_hit:
     score: 100
   my_first_shot_my_first_profile_flashing_hit:
@@ -16,8 +33,6 @@ variable_player:
     score: 7
   ramp_shot_hit:
     bonus_ramps: 1
-  s_left_outlane_active:
-    some_variable: 1  
 
   s_flipper_left_active{current_player.l_vuk_power<40}:
     l_vuk_power: 5
