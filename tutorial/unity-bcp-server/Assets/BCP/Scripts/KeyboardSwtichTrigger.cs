@@ -60,28 +60,17 @@ public class KeyboardSwitchTrigger : MonoBehaviour
                 StartCoroutine(Release(sw));
             }
         }
-if (Input.GetKeyDown(KeyCode.F1))
-    BcpServer.Instance.Send(BcpMessage.TriggerMessage("c_flipper_left"));
-if (Input.GetKeyDown(KeyCode.F2))
-    BcpServer.Instance.Send(BcpMessage.TriggerMessage("c_flipper_right"));
-if (Input.GetKeyDown(KeyCode.F3))
-    BcpServer.Instance.Send(BcpMessage.TriggerMessage("c_flipper_upper_right"));
-if (Input.GetKeyDown(KeyCode.F4))
-    BcpServer.Instance.Send(BcpMessage.TriggerMessage("c_trough_upkicker"));
-if (Input.GetKeyDown(KeyCode.F5))
-    BcpServer.Instance.Send(BcpMessage.TriggerMessage("c_3bank_reset"));
-if (Input.GetKeyDown(KeyCode.F6))
-    BcpServer.Instance.Send(BcpMessage.TriggerMessage("c_ctrl_gate_left"));
-if (Input.GetKeyDown(KeyCode.F7))
-    BcpServer.Instance.Send(BcpMessage.TriggerMessage("c_ctrl_gate_right"));
-if (Input.GetKeyDown(KeyCode.F8))
-    BcpServer.Instance.Send(BcpMessage.TriggerMessage("c_vuk_left"));
-if (Input.GetKeyDown(KeyCode.F9))
-    BcpServer.Instance.Send(BcpMessage.TriggerMessage("c_auto_launch"));
-if (Input.GetKeyDown(KeyCode.F10))
-    BcpServer.Instance.Send(BcpMessage.TriggerMessage("c_right_slingshot"));
-if (Input.GetKeyDown(KeyCode.F11))
-    BcpServer.Instance.Send(BcpMessage.TriggerMessage("c_left_slingshot"));
+if (Input.GetKeyDown(KeyCode.F1))  BcpServer.Instance.Send(BcpMessage.TriggerMessage("test_flipper_left"));
+if (Input.GetKeyDown(KeyCode.F2))  BcpServer.Instance.Send(BcpMessage.TriggerMessage("test_flipper_right"));
+if (Input.GetKeyDown(KeyCode.F3))  BcpServer.Instance.Send(BcpMessage.TriggerMessage("test_flipper_upper_right"));
+if (Input.GetKeyDown(KeyCode.F4))  BcpServer.Instance.Send(BcpMessage.TriggerMessage("test_trough_upkicker"));
+if (Input.GetKeyDown(KeyCode.F5))  BcpServer.Instance.Send(BcpMessage.TriggerMessage("test_3bank_reset"));
+if (Input.GetKeyDown(KeyCode.F6))  BcpServer.Instance.Send(BcpMessage.TriggerMessage("test_gate_left_pulse"));
+if (Input.GetKeyDown(KeyCode.F7))  BcpServer.Instance.Send(BcpMessage.TriggerMessage("test_gate_right_pulse"));
+if (Input.GetKeyDown(KeyCode.F8))  BcpServer.Instance.Send(BcpMessage.TriggerMessage("test_vuk_left"));
+if (Input.GetKeyDown(KeyCode.F9))  BcpServer.Instance.Send(BcpMessage.TriggerMessage("test_auto_launch"));
+if (Input.GetKeyDown(KeyCode.F10)) BcpServer.Instance.Send(BcpMessage.TriggerMessage("test_slingshot_right"));
+if (Input.GetKeyDown(KeyCode.F11)) BcpServer.Instance.Send(BcpMessage.TriggerMessage("test_slingshot_left"));
 if (Input.GetKeyDown(KeyCode.F12))
 {
     BcpServer.Instance.Send(BcpMessage.TriggerMessage("test_pop_bottom"));

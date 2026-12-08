@@ -37,14 +37,16 @@ variable_player:
 
 show_player:
   mode_skillshot_started:
-    light_blink:
+    lighton:
       action: play
-      loops: -1
-      speed: 10 
       priority: 701
       show_tokens:
-        led: 0_led_skillshot   
-        color: red 
+        led: 0_led_skillshot
+        color: purple
+
+  timer_skillshot_timer_complete:
+    lighton:
+      action: stop
   skill_success:
     light_blink:
       action: play

@@ -1,4 +1,0 @@
-#config_version=6
-# Media configs stripped for MPF 0.81 migration to VPE Unity path.
-# Original sound_system, assets, and sounds sections removed.
-# Reimplement audio via VPE MPF Event/Mode Sound components.
