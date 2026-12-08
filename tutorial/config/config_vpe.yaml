@@ -1,0 +1,27 @@
+#config_version=6
+# VPE / Unity override. Load with: mpf -c config,config_vpe
+# Keeps your OPP hardware config intact for the real machine.
+#
+# Note: this override expects the rest of your machine folder
+# (modes, config_switches.yaml, config_keyboard.yaml, etc.)
+# to be present. On main those files are not in the repo;
+# use your local copy of the full machine folder.
+
+hardware:
+  platform: virtual
+
+opp:
+  ports: []
+
+bcp:
+  connections:
+    local_display:
+      host: localhost
+      port: 5050
+      type: mpf.core.bcp.bcp_socket_client.BCPClientSocket
+      required: false
+      exit_on_close: false
+
+# Uncomment if you have config_keyboard.yaml in the same config folder
+# config:
+#   - config_keyboard.yaml
