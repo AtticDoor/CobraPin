@@ -1329,7 +1329,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: VisualPinball.Engine.Mpf.Unity::VisualPinball.Engine.Mpf.Unity.MpfGamelogicEngine
   _wranglerOptions:
-    _executableSource: 2
+    _executableSource: 1
     _startupBehavior: 0
     _mediaController: 2
     _bcpInterfaceOptions:
