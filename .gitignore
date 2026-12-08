@@ -136,3 +136,4 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets
 **/[Aa]ssets/[Ss]ceneDependencyCache*
+tutorial/unity-bcp-server/log.txt
