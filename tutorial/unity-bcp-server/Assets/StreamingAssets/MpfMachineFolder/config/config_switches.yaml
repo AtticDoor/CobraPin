@@ -51,8 +51,10 @@ switches:
 #    number: 1-0-9       
   s_rl_standup:
     number: 1-0-10
+    debug: true
   s_rr_standup:
     number: 1-0-11
+    debug: true
 
 
 
@@ -186,7 +188,6 @@ switches:
     number: 1-0-79
   s_pop_bottom:
     number: 1-0-78
-    debug: true
   s_pop_right:
     number: 1-0-77
   s_upper_vuk:
