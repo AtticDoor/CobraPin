@@ -1,0 +1,19 @@
+#config_version=6
+# VPE / Unity override. Load with: mpf -c config,config_vpe
+# Keeps your OPP hardware config intact for the real machine.
+# Note: MPF 0.81 removed the keyboard: config section. Keys are only in gmc.cfg.
+
+hardware:
+  platform: virtual
+
+opp:
+  ports: []
+
+bcp:
+  connections:
+    local_display:
+      host: localhost
+      port: 5050
+      type: mpf.core.bcp.bcp_socket_client.BCPClientSocket
+      required: false
+      exit_on_close: false

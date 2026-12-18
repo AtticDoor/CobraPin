@@ -1,0 +1,53 @@
+#config_version=6
+
+coil_player:
+  # Flippers
+  test_flipper_left: 
+    c_flipper_left: pulse
+  test_flipper_right: 
+    c_flipper_right: pulse
+  test_flipper_upper_right: 
+    c_flipper_upper_right: pulse
+
+  # Trough / reset
+  test_trough_upkicker: 
+    c_trough_upkicker: pulse
+  test_3bank_reset: 
+    c_3bank_reset: pulse
+
+  # Control gates (pulse or hold)
+  test_gate_left_pulse: 
+    c_ctrl_gate_left: pulse
+  test_gate_left_hold: 
+    c_ctrl_gate_left:
+      action: enable
+      hold_power: 0.2
+  test_gate_left_off: 
+    c_ctrl_gate_left: disable
+
+  test_gate_right_pulse: 
+    c_ctrl_gate_right: pulse
+  test_gate_right_hold: 
+    c_ctrl_gate_right:
+      action: enable
+      hold_power: 0.2
+  test_gate_right_off: 
+    c_ctrl_gate_right: disable
+
+  # VUK / launch
+  test_vuk_left: 
+    c_vuk_left: pulse
+  test_auto_launch: 
+    c_auto_launch: pulse
+
+  # Pops & slingshots
+  test_pop_left: 
+    c_pop_left: pulse
+  test_pop_bottom: 
+    c_pop_bottom: pulse
+  test_pop_right: 
+    c_pop_right: pulse
+  test_slingshot_left: 
+    c_left_slingshot: pulse
+  test_slingshot_right: 
+    c_right_slingshot: pulse
