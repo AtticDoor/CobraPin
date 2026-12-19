@@ -119,107 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &137223870
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 137223871}
-  - component: {fileID: 137223874}
-  - component: {fileID: 137223873}
-  - component: {fileID: 137223872}
-  m_Layer: 0
-  m_Name: Spline
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &137223871
-Transform:
-  m_ObjectHideFlags: 8
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 137223870}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.7071074, y: -0.00000028312218, z: -0.00000028312218, w: 0.7071062}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.0005397499, y: 0.0005397499, z: 0.0005397499}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 508999492}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &137223872
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 137223870}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 736303edf4395b3419a3787655fac458, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: VisualPinball.Unity::VisualPinball.Unity.DragPointSplineComponent
-  _container: {fileID: 137223873}
-  _owner: {fileID: 0}
-  _metadata: []
---- !u!114 &137223873
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 137223870}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineContainer
-  m_Spline:
-    m_EditModeType: 1
-    m_Knots: []
-    m_MetaData: []
-    m_Closed: 0
-    m_IntData:
-      m_Data: []
-    m_FloatData:
-      m_Data: []
-    m_Float4Data:
-      m_Data: []
-    m_ObjectData:
-      m_Data: []
-  m_Splines:
-  - m_EditModeType: 1
-    m_Knots: []
-    m_MetaData: []
-    m_Closed: 0
-    m_IntData:
-      m_Data: []
-    m_FloatData:
-      m_Data: []
-    m_Float4Data:
-      m_Data: []
-    m_ObjectData:
-      m_Data: []
-  m_Knots:
-    m_KnotsLink: []
---- !u!114 &137223874
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 137223870}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aad20eee022b486f82c422e6b36380f3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: VisualPinball.Unity::VisualPinball.Unity.GeneratedDragPointSplineComponent
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -514,8 +413,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 137223871}
+  m_Children: []
   m_Father: {fileID: 1626156859}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &508999493
@@ -769,6 +667,12 @@ GameObject:
   - component: {fileID: 1626156859}
   - component: {fileID: 1626156860}
   - component: {fileID: 1626156861}
+  - component: {fileID: 1626156862}
+  - component: {fileID: 1626156863}
+  - component: {fileID: 1626156864}
+  - component: {fileID: 1626156865}
+  - component: {fileID: 1626156866}
+  - component: {fileID: 1626156867}
   m_Layer: 0
   m_Name: Table
   m_TagString: Untagged
@@ -808,21 +712,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: VisualPinball.Engine.Mpf.Unity::VisualPinball.Engine.Mpf.Unity.MpfGamelogicEngine
   _wranglerOptions:
-    _executableSource: 0
-    _startupBehavior: 0
+    _executableSource: 2
+    _startupBehavior: 1
     _mediaController: 2
     _bcpInterfaceOptions:
       _port: 5050
-      _logReceivedMessages: 0
+      _logReceivedMessages: 1
       _logSentMessages: 0
-    _outputType: 1
+    _outputType: 3
     _machineFolder: ./StreamingAssets/MpfMachineFolder
-    _verboseLogging: 0
+    _verboseLogging: 1
     _cacheConfigFiles: 1
-    _forceReloadConfig: 0
+    _forceReloadConfig: 1
     _forceLoadAllAssetsOnStart: 0
     _connectTimeout: 10
-    _connectDelay: 3
+    _connectDelay: 13.12
   _requestedSwitches: []
   _requestedLamps: []
   _requestedCoils: []
@@ -894,6 +798,93 @@ MonoBehaviour:
         Coils: []
         Wires: []
         Lamps: []
+--- !u!114 &1626156862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1626156858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67d2d73367d5f4c4ca6bba26fc286e4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BcpMessageManager
+  listenerPort: 5050
+  messageQueueSize: 100
+  machineVariables: 1
+  playerVariables: 1
+  switches: 1
+  modes: 1
+  coreEvents: 1
+  highScores: 1
+  tilt: 1
+  timers: 
+  additionalTriggers: 
+  ignoreUnknownMessages: 1
+--- !u!114 &1626156863
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1626156858}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14b5109b1676ba14fa9428c8eccc2bd8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BcpServer
+--- !u!114 &1626156864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1626156858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ade139ccae6f7a458b56b57a499c5a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeyboardSwitchTrigger
+--- !u!114 &1626156865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1626156858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4502ca4dc356187468fa03c5d17ce326, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LaunchMpf
+  machineFolder: C:\CobraPin\TheCrow\Assets\StreamingAssets\MpfMachineFolder
+  startDelay: 1.5
+--- !u!114 &1626156866
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1626156858}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2279e9841840ef94c9bbf4897ef0b7ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StartBcp
+--- !u!114 &1626156867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1626156858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b07e85d2741c3f0449e94009ce738083, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SimpleBcpListener
+  port: 5050
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

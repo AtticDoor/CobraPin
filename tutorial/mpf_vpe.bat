@@ -1,5 +1,6 @@
 @echo off
-cd C:\CobraPin\tutorial\unity-bcp-server\Assets\StreamingAssets\MpfMachineFolder
-python -m mpf
+cd C:\CobraPin\TheCrow\Assets\StreamingAssets\MpfMachineFolder
+rem python -m mpf
+mpf -t
 
 pause
