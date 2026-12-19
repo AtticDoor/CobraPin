@@ -29,7 +29,7 @@ game:
   max_players: 4
 
 machine:
-  balls_installed: 2
+  balls_installed: 1
 
 modes:
   - base
@@ -52,7 +52,7 @@ config:
 
 ball_devices:
   bd_trough:
-    ball_switches: s_trough1, s_trough2, s_trough3, s_trough4, s_trough5        
+    ball_switches: s_trough1  #, s_trough2, s_trough3, s_trough4, s_trough5        
     eject_coil: c_trough_upkicker
     tags: drain, home, trough
     eject_targets: bd_plunger_lane

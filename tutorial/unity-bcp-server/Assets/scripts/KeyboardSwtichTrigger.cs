@@ -7,7 +7,7 @@ public class KeyboardSwitchTrigger : MonoBehaviour
     // switch name, or null for events; bool = isToggle
     private readonly Dictionary<KeyCode, (string switchName, string eventName, bool toggle)> _map = new()
     {
-        { KeyCode.Z, ("s_flipper_left", null, true) },
+        { KeyCode.Z, ("s_flipper_left", null, false) },
         { KeyCode.X, ("s_flipper_right", null, false) },
         { KeyCode.C, ("s_shooter_lane", null, false) },
         { KeyCode.G, ("s_pop_bottom", null, false) },
