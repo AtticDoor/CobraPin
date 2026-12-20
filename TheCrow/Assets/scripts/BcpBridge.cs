@@ -70,6 +70,8 @@ public class BcpBridge : MonoBehaviour
 
     void Start()
     {
+
+        KillMpf();
         lastLog = "Start() entered";
         UnityEngine.Debug.Log("[BCP] Start() entered");
         try
@@ -286,5 +288,53 @@ public class BcpBridge : MonoBehaviour
         _running = false;
         try { _listener?.Stop(); } catch { }
         if (_mpf != null && !_mpf.HasExited) _mpf.Kill();
+    }
+
+
+    void OnApplicationQuit()
+    {
+        KillMpf();
+    }
+
+    void OnDisable()
+    {
+        KillMpf();
+    }
+
+    void KillMpf()
+    {
+        _running = false;
+        try { _listener?.Stop(); } catch { }
+
+        if (_mpf != null && !_mpf.HasExited)
+        {
+            try { _mpf.Kill(); } catch { }
+        }
+
+        // kill any leftover mpf or python processes that look like MPF
+        try
+        {
+            foreach (var p in Process.GetProcessesByName("mpf"))
+            {
+                try { p.Kill(); } catch { }
+            }
+
+            foreach (var p in Process.GetProcesses())
+            {
+                try
+                {
+                    string name = p.ProcessName.ToLower();
+                    if (name == "python" || name == "pythonw" || name == "cmd")
+                    {
+                        string title = "";
+                        try { title = p.MainWindowTitle; } catch { }
+                        if (title.Contains("mpf") || title.Contains("Mission Pinball"))
+                            p.Kill();
+                    }
+                }
+                catch { }
+            }
+        }
+        catch { }
     }
 }
