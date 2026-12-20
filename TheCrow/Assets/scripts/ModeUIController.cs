@@ -12,31 +12,28 @@ public class ModeUIController : MonoBehaviour
 
     private void Start()
     {
-        SetAllInactive();
+        // leave everything in whatever state the scene has it
     }
 
     private void OnEnable()
     {
-        BcpMessageController.OnModeStart += ModeStarted;
+        BcpBridge.OnModeStart += ModeStarted;
     }
 
     private void OnDisable()
     {
-        BcpMessageController.OnModeStart -= ModeStarted;
+        BcpBridge.OnModeStart -= ModeStarted;
     }
 
-    private void ModeStarted(object sender, ModeStartMessageEventArgs e)
+    private void ModeStarted(string modeName)
     {
-        string modeName = e.Name;
-        Debug.Log("Mode started: " + modeName);
+        UnityEngine.Debug.Log("ModeUI received: " + modeName);
 
-//        SetAllInactive();
-
-        Debug.Log($"started mode {modeName}");
         switch (modeName)
         {
             case "attract":
                 if (attractText) attractText.SetActive(true);
+                if (baseText) baseText.SetActive(false);
                 if (attractBackground) attractBackground.SetActive(true);
                 if (baseBackground) baseBackground.SetActive(false);
                 if (videoPlayerObject) videoPlayerObject.SetActive(true);
@@ -52,15 +49,5 @@ public class ModeUIController : MonoBehaviour
                 if (scoreText) scoreText.SetActive(true);
                 break;
         }
-    }
-
-    private void SetAllInactive()
-    {
-        if (attractText) attractText.SetActive(false);
-        if (baseText) baseText.SetActive(false);
-        if (attractBackground) attractBackground.SetActive(false);
-        if (baseBackground) baseBackground.SetActive(false);
-        if (videoPlayerObject) videoPlayerObject.SetActive(false);
-        if (scoreText) scoreText.SetActive(false);
     }
 }

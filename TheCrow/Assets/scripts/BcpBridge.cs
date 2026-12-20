@@ -13,9 +13,17 @@ using TMPro;
 
 public class BcpBridge : MonoBehaviour
 {
+    public static event Action<string> OnModeStart;
+
     public int port = 5050;
     public TMP_Text scoreText;
     public string machineFolder = @"C:\CobraPin\TheCrow\Assets\StreamingAssets\MpfMachineFolder";
+    public bool textUi = true;
+
+    [Header("Debug")]
+    public string lastLog = "none";
+    public string lastLine = "none";
+    public int lineCount;
 
     private TcpListener _listener;
     private Thread _thread;
@@ -23,8 +31,11 @@ public class BcpBridge : MonoBehaviour
     private NetworkStream _stream;
     private readonly object _lock = new();
     private string _pendingScore;
+    private string _pendingMode;
     private Process _mpf;
-    public bool textUi = true;
+
+    private readonly Queue<string> _logQueue = new();
+    private readonly object _logLock = new();
 
     private readonly Dictionary<Key, (string sw, string ev, bool toggle)> _map = new()
     {
@@ -52,8 +63,15 @@ public class BcpBridge : MonoBehaviour
 
     private readonly Dictionary<string, bool> _toggle = new();
 
+    void Log(string msg)
+    {
+        lock (_logLock) { _logQueue.Enqueue(msg); }
+    }
+
     void Start()
     {
+        lastLog = "Start() entered";
+        UnityEngine.Debug.Log("[BCP] Start() entered");
         try
         {
             _listener = new TcpListener(IPAddress.Any, port);
@@ -61,49 +79,109 @@ public class BcpBridge : MonoBehaviour
             _running = true;
             _thread = new Thread(Listen) { IsBackground = true };
             _thread.Start();
-            UnityEngine.Debug.Log("[BCP] Listening");
+            lastLog = "Listener started on " + port;
             Invoke(nameof(LaunchMpf), 1f);
         }
-        catch (Exception e) { UnityEngine.Debug.LogError(e.Message); }
+        catch (Exception e)
+        {
+            lastLog = "Start failed: " + e.Message;
+            UnityEngine.Debug.LogError("[BCP] Start failed: " + e);
+        }
     }
 
-void LaunchMpf()
-{
-    string args = textUi ? "/k mpf -t" : "/k mpf";
-    var psi = new ProcessStartInfo
+    void LaunchMpf()
     {
-        FileName = "cmd.exe",
-        Arguments = args,
-        WorkingDirectory = machineFolder,
-        UseShellExecute = true
-    };
-    _mpf = Process.Start(psi);
-    UnityEngine.Debug.Log("[BCP] Launched MPF" + (textUi ? " (text UI)" : ""));
-}
+        string args = textUi ? "/k mpf -t -v -a" : "/k mpf -v -a";
+        var psi = new ProcessStartInfo
+        {
+            FileName = "cmd.exe",
+            Arguments = args,
+            WorkingDirectory = machineFolder,
+            UseShellExecute = true
+        };
+        _mpf = Process.Start(psi);
+        lastLog = "MPF launched";
+    }
 
     void Listen()
     {
+        Log("Listen thread started");
         while (_running)
         {
             try
             {
-                if (!_listener.Pending()) { Thread.Sleep(50); continue; }
-                using var client = _listener.AcceptTcpClient();
+                if (!_listener.Pending()) { Thread.Sleep(100); continue; }
+
+                var client = _listener.AcceptTcpClient();
+                Log("Client accepted");
                 _stream = client.GetStream();
-                using var reader = new StreamReader(_stream, Encoding.UTF8);
-                UnityEngine.Debug.Log("[BCP] Connected");
+                var reader = new StreamReader(_stream, Encoding.UTF8);
+
                 string line;
                 while (_running && (line = reader.ReadLine()) != null)
                 {
-                    if (line.Contains("player_variable") && line.Contains("score"))
+                    lastLine = line;
+                    lineCount++;
+                    Log("<< " + line);
+
+                    if (line.StartsWith("hello", StringComparison.OrdinalIgnoreCase))
                     {
-                        var v = Get(line, "value");
-                        if (v != null) _pendingScore = v;
+                        Send("hello?version=1.1");
+                        Send("register_trigger?event=mode_start");
+                        Send("register_trigger?event=mode_started");
+                        Send("register_trigger?event=player_score");
+                        Send("register_trigger?event=player_variable");
+                        Send("register_trigger?event=ball_started");
+                        Send("register_trigger?event=game_started");
+                        Send("monitor_start?category=player_vars");
+                        Send("monitor_start?category=modes");
+                        Log("monitoring player_vars and modes");
+
+                        Log("registered");
+                        continue;
+                    }
+
+                    if (line.IndexOf("reset", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        Send("reset_complete");
+                        Log("sent reset_complete");
+                        continue;
+                    }
+
+                    // Queue mode changes for the main thread
+                    if (line.Contains("trigger?name=game_started") || line.Contains("trigger?name=ball_started"))
+                    {
+                        _pendingMode = "base";
+                        Log("queued base");
+                    }
+
+                    if (line.IndexOf("score", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        var v = Get(line, "value") ?? Get(line, "score");
+                        if (v != null && int.TryParse(v, out _))
+                        {
+                            _pendingScore = v;
+                            Log("score=" + v);
+                        }
+                    }
+
+                    if (line.IndexOf("mode", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        string name = Get(line, "name") ?? Get(line, "mode");
+                        if (!string.IsNullOrEmpty(name))
+                            _pendingMode = name;
                     }
                 }
+
+                Log("Client disconnected");
+                _stream = null;
+                client.Close();
             }
-            catch { }
-            _stream = null;
+            catch (Exception ex)
+            {
+                Log("exception: " + ex.Message);
+                Thread.Sleep(500);
+            }
         }
     }
 
@@ -113,7 +191,12 @@ void LaunchMpf()
         {
             var kv = p.Split('=');
             if (kv.Length == 2 && kv[0].Contains(key))
-                return Uri.UnescapeDataString(kv[1]);
+            {
+                string val = Uri.UnescapeDataString(kv[1]);
+                int colon = val.IndexOf(':');
+                if (colon >= 0) val = val.Substring(colon + 1);
+                return val;
+            }
         }
         return null;
     }
@@ -130,6 +213,22 @@ void LaunchMpf()
 
     void Update()
     {
+        lock (_logLock)
+        {
+            while (_logQueue.Count > 0)
+            {
+                string m = _logQueue.Dequeue();
+                lastLog = m;
+                UnityEngine.Debug.Log("[BCP] " + m);
+            }
+        }
+
+        if (_pendingMode != null)
+        {
+            OnModeStart?.Invoke(_pendingMode);
+            _pendingMode = null;
+        }
+
         if (_pendingScore != null && scoreText != null)
         {
             scoreText.text = _pendingScore;
