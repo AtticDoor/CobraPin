@@ -17,7 +17,7 @@ public class BcpBridge : MonoBehaviour
 
     public int port = 5050;
     public TMP_Text scoreText;
-    public string machineFolder = @"C:\CobraPin\TheCrow\Assets\StreamingAssets\MpfMachineFolder";
+    public string machineFolder = @"C:\\CobraPin\\TheCrow\\Assets\\StreamingAssets\\MpfMachineFolder";
     public bool textUi = true;
 
     [Header("Debug")]
@@ -31,7 +31,7 @@ public class BcpBridge : MonoBehaviour
     private NetworkStream _stream;
     private readonly object _lock = new();
     private string _pendingScore;
-    private string _pendingMode;
+    private readonly Queue<string> _pendingModes = new();
     private Process _mpf;
 
     private readonly Queue<string> _logQueue = new();
@@ -154,7 +154,7 @@ public class BcpBridge : MonoBehaviour
                     // Queue mode changes for the main thread
                     if (line.Contains("trigger?name=game_started") || line.Contains("trigger?name=ball_started"))
                     {
-                        _pendingMode = "base";
+                        lock (_lock) _pendingModes.Enqueue("base");
                         Log("queued base");
                     }
 
@@ -168,11 +168,16 @@ public class BcpBridge : MonoBehaviour
                         }
                     }
 
-                    if (line.IndexOf("mode", StringComparison.OrdinalIgnoreCase) >= 0)
+                    // Robust mode_start handling
+                    if (line.StartsWith("mode_start", StringComparison.OrdinalIgnoreCase) ||
+                        line.Contains("mode_start?"))
                     {
-                        string name = Get(line, "name") ?? Get(line, "mode");
+                        string name = Get(line, "name");
                         if (!string.IsNullOrEmpty(name))
-                            _pendingMode = name;
+                        {
+                            lock (_lock) _pendingModes.Enqueue(name);
+                            Log("queued mode_start: " + name);
+                        }
                     }
                 }
 
@@ -226,10 +231,13 @@ public class BcpBridge : MonoBehaviour
             }
         }
 
-        if (_pendingMode != null)
+        lock (_lock)
         {
-            OnModeStart?.Invoke(_pendingMode);
-            _pendingMode = null;
+            while (_pendingModes.Count > 0)
+            {
+                string mode = _pendingModes.Dequeue();
+                OnModeStart?.Invoke(mode);
+            }
         }
 
         if (_pendingScore != null && scoreText != null)
