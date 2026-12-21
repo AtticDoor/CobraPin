@@ -48,6 +48,7 @@ public class BcpBridge : MonoBehaviour
         { Key.W, ("s_right_slingshot", null, false) },
         { Key.E, ("s_shark_scoop", null, false) },
         { Key.V, ("s_ball_launch_button", null, false) },
+        { Key.B, ("s_vuk_left", null, true) },
         { Key.S, ("s_start_btn", null, false) },
         { Key.Q, ("s_right_inlane", null, false) },
         { Key.Digit1, ("s_trough1", null, true) },

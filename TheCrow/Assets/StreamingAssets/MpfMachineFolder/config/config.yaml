@@ -37,6 +37,7 @@ modes:
   - skillshot
   - top_lanes
   - upsidedown
+  - spittoon
 
 config:
   - config_coils.yaml

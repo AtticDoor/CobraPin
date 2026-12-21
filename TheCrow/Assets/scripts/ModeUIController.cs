@@ -9,6 +9,7 @@ public class ModeUIController : MonoBehaviour
     public GameObject baseBackground;
     public GameObject videoPlayerObject;
     public GameObject scoreText;
+    public GameObject SpittoonMode;
 
     private void Start()
     {
@@ -38,6 +39,7 @@ public class ModeUIController : MonoBehaviour
                 if (baseBackground) baseBackground.SetActive(false);
                 if (videoPlayerObject) videoPlayerObject.SetActive(true);
                 if (scoreText) scoreText.SetActive(false);
+                if (SpittoonMode) SpittoonMode.SetActive(false);
                 break;
 
             case "base":
@@ -47,6 +49,17 @@ public class ModeUIController : MonoBehaviour
                 if (baseBackground) baseBackground.SetActive(true);
                 if (videoPlayerObject) videoPlayerObject.SetActive(true);
                 if (scoreText) scoreText.SetActive(true);
+                if (SpittoonMode) SpittoonMode.SetActive(false);
+                break;
+                    
+           case "spittoon":
+                if (attractText) attractText.SetActive(false);
+                if (baseText) baseText.SetActive(false);
+                if (attractBackground) attractBackground.SetActive(false);
+                if (baseBackground) baseBackground.SetActive(false);
+                if (videoPlayerObject) videoPlayerObject.SetActive(false);
+                if (scoreText) scoreText.SetActive(false);
+                if (SpittoonMode) SpittoonMode.SetActive(true);
                 break;
         }
     }

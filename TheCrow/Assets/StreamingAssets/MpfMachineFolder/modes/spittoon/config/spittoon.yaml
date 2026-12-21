@@ -1,0 +1,13 @@
+#config_version=6
+
+mode:
+  start_events: s_trough5_active  #s_vuk_left_active
+  stop_events: spittoon_mode_ended
+  priority: 500
+  stop_on_ball_end: true
+
+ball_holds:
+  spittoon_hold:
+    balls_to_hold: 1
+    hold_devices: bd_vuk_left          # must match your ball device name
+    release_all_events: mode_spittoon_stopping  
