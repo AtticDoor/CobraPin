@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class SpittoonMode : BaseVideoMode
@@ -10,6 +11,7 @@ public class SpittoonMode : BaseVideoMode
 
     private float spawnTimer;
     private float bucketX;
+    private readonly List<GameObject> _falling = new();
 
     protected override void OnModeStarted()
     {
@@ -25,8 +27,13 @@ public class SpittoonMode : BaseVideoMode
     protected override void OnModeEnded()
     {
         if (bucket != null) bucket.gameObject.SetActive(false);
-        foreach (var obj in GameObject.FindGameObjectsWithTag("FallingObject"))
-            Destroy(obj);
+
+        for (int i = _falling.Count - 1; i >= 0; i--)
+        {
+            if (_falling[i] != null)
+                Destroy(_falling[i]);
+        }
+        _falling.Clear();
     }
 
     protected override void Update()
@@ -60,6 +67,6 @@ public class SpittoonMode : BaseVideoMode
         if (fallingPrefab == null) return;
         float x = Random.Range(-5.5f, 5.5f);
         var obj = Instantiate(fallingPrefab, new Vector3(x, 5f, 0f), Quaternion.identity);
-        obj.tag = "FallingObject";
+        _falling.Add(obj);
     }
 }
