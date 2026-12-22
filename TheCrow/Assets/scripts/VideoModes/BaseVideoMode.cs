@@ -3,54 +3,67 @@ using UnityEngine.InputSystem;
 using System;
 
 /// <summary>
-/// Universal base for pinball video modes.
-/// Only left and right flippers control the mode.
-/// Start and end are driven by ModeStateCache (or explicit calls).
+/// Base for pinball video modes.
+/// The mode GameObject is the parent of all its assets.
+/// Enabling/disabling the GameObject is the single on/off switch.
+/// ModeStateCache drives that SetActive.
 /// </summary>
 public class BaseVideoMode : MonoBehaviour
 {
-    [Header("Events")]
-    public string startEvent = "video_mode_start";
-    public string endEvent = "video_mode_end";
-
     [Header("Mode Binding")]
-    [Tooltip("MPF mode name that controls this video mode's active state")]
+    [Tooltip("MPF mode name that controls this video mode")]
     public string boundModeName = "spittoon";
 
     [Header("State")]
     public bool isActive { get; private set; }
 
-    // Standardized flipper state (true while held)
     public bool leftFlipperDown { get; private set; }
     public bool rightFlipperDown { get; private set; }
 
     protected virtual void Start()
     {
+        // Start disabled; ModeStateCache will turn us on when the mode begins
+        if (!string.IsNullOrEmpty(boundModeName) && !ModeStateCache.IsActive(boundModeName))
+            gameObject.SetActive(false);
+    }
+
+    protected virtual void OnEnable()
+    {
+        isActive = true;
+        leftFlipperDown = false;
+        rightFlipperDown = false;
+        OnModeStarted();
+        Debug.Log($"[VideoMode] Enabled '{boundModeName}'");
+    }
+
+    protected virtual void OnDisable()
+    {
         isActive = false;
         leftFlipperDown = false;
         rightFlipperDown = false;
+        OnModeEnded();
+        Debug.Log($"[VideoMode] Disabled '{boundModeName}'");
     }
 
     protected virtual void Update()
     {
-        // Self-activate / deactivate from the mode cache.
-        // This removes the need for external code to find and call StartMode().
+        // Drive the GameObject active state from the cache.
+        // Children are automatically shown/hidden with it.
         if (!string.IsNullOrEmpty(boundModeName))
         {
             bool shouldBeActive = ModeStateCache.IsActive(boundModeName);
-            if (shouldBeActive && !isActive)
-                StartMode();
-            else if (!shouldBeActive && isActive)
-                EndMode();
+            if (shouldBeActive != gameObject.activeSelf)
+            {
+                gameObject.SetActive(shouldBeActive);
+                return; // OnEnable/OnDisable will run
+            }
         }
 
         if (!isActive) return;
 
-        // Flippers from the live switch cache
         bool left  = SwitchStateCache.LeftFlipper;
         bool right = SwitchStateCache.RightFlipper;
 
-        // Keyboard fallback via safe properties (avoids serialized Key enum mismatches)
         var kb = Keyboard.current;
         if (kb != null)
         {
@@ -62,49 +75,18 @@ public class BaseVideoMode : MonoBehaviour
         rightFlipperDown = right;
     }
 
-    // Call these from your BCP message handler
-    public void OnBcpTrigger(string eventName)
-    {
-        if (eventName == startEvent)
-            StartMode();
-        else if (eventName == endEvent)
-            EndMode();
-    }
-
-    // Flipper button commands (call from BCP switch events or input system)
-    public void LeftFlipperDown()  { if (isActive) leftFlipperDown = true; }
-    public void LeftFlipperUp()    { leftFlipperDown = false; }
-    public void RightFlipperDown() { if (isActive) rightFlipperDown = true; }
-    public void RightFlipperUp()   { rightFlipperDown = false; }
-
     public void StartMode()
     {
-        if (isActive) return;
-        isActive = true;
-        leftFlipperDown = false;
-        rightFlipperDown = false;
-        OnModeStarted();
-        Debug.Log($"[VideoMode] Started (bound to '{boundModeName}')");
+        if (!gameObject.activeSelf)
+            gameObject.SetActive(true);
     }
 
     public void EndMode()
     {
-        if (!isActive) return;
-        isActive = false;
-        leftFlipperDown = false;
-        rightFlipperDown = false;
-        OnModeEnded();
-        Debug.Log($"[VideoMode] Ended (bound to '{boundModeName}')");
-
-        // Optionally notify MPF
-        if (BcpServer.Instance != null && BcpServer.Instance.ClientConnected)
-        {
-            var msg = new BcpMessage("trigger", "name", endEvent);
-            BcpServer.Instance.Send(msg);
-        }
+        if (gameObject.activeSelf)
+            gameObject.SetActive(false);
     }
 
-    // Override these in your specific modes
     protected virtual void OnModeStarted() { }
     protected virtual void OnModeEnded() { }
 }
