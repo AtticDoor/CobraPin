@@ -1862,6 +1862,8 @@ GameObject:
   - component: {fileID: 1626156861}
   - component: {fileID: 1626156864}
   - component: {fileID: 1626156871}
+  - component: {fileID: 1626156872}
+  - component: {fileID: 1626156873}
   m_Layer: 0
   m_Name: Table
   m_TagString: Untagged
@@ -2028,6 +2030,32 @@ MonoBehaviour:
   lastLog: none
   lastLine: none
   lineCount: 0
+--- !u!114 &1626156872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1626156858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29c17bdd59d940a4099d6d86a5a3a66b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StateCacheDebugger
+  switches: []
+  modes: []
+--- !u!114 &1626156873
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1626156858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ade139ccae6f7a458b56b57a499c5a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeyboardSwitchTrigger
 --- !u!1 &1718309624
 GameObject:
   m_ObjectHideFlags: 0
@@ -2512,9 +2540,9 @@ MonoBehaviour:
   endEvent: video_mode_end
   leftKey: 276
   rightKey: 275
-  bucket: {fileID: 0}
-  fallingPrefab: {fileID: 0}
-  moveSpeed: 8
+  bucket: {fileID: 1718309625}
+  fallingPrefab: {fileID: 7689452474542879741, guid: 67bfb247a33ff8943a6d3774cbb6d11d, type: 3}
+  moveSpeed: 800
   spawnInterval: 1.2
 --- !u!1 &2024234302
 GameObject:

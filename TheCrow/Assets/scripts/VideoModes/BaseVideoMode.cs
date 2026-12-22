@@ -34,10 +34,8 @@ public class BaseVideoMode : MonoBehaviour
     protected virtual void Update()
     {
         if (!isActive) return;
-
-        // Keyboard fallback for testing
-        leftFlipperDown = Input.GetKey(leftKey);
-        rightFlipperDown = Input.GetKey(rightKey);
+        leftFlipperDown  = SwitchStateCache.LeftFlipper  || Input.GetKey(leftKey);
+        rightFlipperDown = SwitchStateCache.RightFlipper || Input.GetKey(rightKey);
     }
 
     // Call these from your BCP message handler
