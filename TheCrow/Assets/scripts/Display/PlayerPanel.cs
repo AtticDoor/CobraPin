@@ -59,4 +59,28 @@ public class PlayerPanel : MonoBehaviour
     {
         gameObject.SetActive(show);
     }
+
+    public void SetCurrentPlayer(int index)
+    {
+        PlayerStateCache.CurrentPlayer = index;
+        Refresh();
+    }
+
+    public void SetActivePlayerCount(int count)
+    {
+        PlayerStateCache.PlayerCount = count;
+        Refresh();
+    }
+
+    public void SetScore(int player, long score)
+    {
+        PlayerStateCache.SetScore(player, score);
+        Refresh();
+    }
+
+    public void SetBall(int player, int ball)
+    {
+        PlayerStateCache.SetBall(player, ball);
+        Refresh();
+    }
 }
