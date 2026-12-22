@@ -1,16 +1,21 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using System;
 
 /// <summary>
 /// Universal base for pinball video modes.
 /// Only left and right flippers control the mode.
-/// Start and end are driven by events (BCP or local).
+/// Start and end are driven by ModeStateCache (or explicit calls).
 /// </summary>
 public class BaseVideoMode : MonoBehaviour
 {
     [Header("Events")]
     public string startEvent = "video_mode_start";
     public string endEvent = "video_mode_end";
+
+    [Header("Mode Binding")]
+    [Tooltip("MPF mode name that controls this video mode's active state")]
+    public string boundModeName = "spittoon";
 
     [Header("State")]
     public bool isActive { get; private set; }
@@ -19,10 +24,10 @@ public class BaseVideoMode : MonoBehaviour
     public bool leftFlipperDown { get; private set; }
     public bool rightFlipperDown { get; private set; }
 
-    // Optional local keyboard testing
-    [Header("Debug Input (Editor)")]
-    public KeyCode leftKey = KeyCode.LeftArrow;
-    public KeyCode rightKey = KeyCode.RightArrow;
+    // Optional local keyboard testing (new Input System)
+    [Header("Debug Input")]
+    public Key leftKey = Key.LeftArrow;
+    public Key rightKey = Key.RightArrow;
 
     protected virtual void Start()
     {
@@ -33,9 +38,33 @@ public class BaseVideoMode : MonoBehaviour
 
     protected virtual void Update()
     {
+        // Self-activate / deactivate from the mode cache.
+        // This removes the need for external code to find and call StartMode().
+        if (!string.IsNullOrEmpty(boundModeName))
+        {
+            bool shouldBeActive = ModeStateCache.IsActive(boundModeName);
+            if (shouldBeActive && !isActive)
+                StartMode();
+            else if (!shouldBeActive && isActive)
+                EndMode();
+        }
+
         if (!isActive) return;
-        leftFlipperDown  = SwitchStateCache.LeftFlipper  || Input.GetKey(leftKey);
-        rightFlipperDown = SwitchStateCache.RightFlipper || Input.GetKey(rightKey);
+
+        // Flippers from the live switch cache
+        bool left  = SwitchStateCache.LeftFlipper;
+        bool right = SwitchStateCache.RightFlipper;
+
+        // Keyboard fallback via the new Input System (old Input.GetKey is usually disabled)
+        var kb = Keyboard.current;
+        if (kb != null)
+        {
+            if (kb[leftKey].isPressed)  left  = true;
+            if (kb[rightKey].isPressed) right = true;
+        }
+
+        leftFlipperDown  = left;
+        rightFlipperDown = right;
     }
 
     // Call these from your BCP message handler
@@ -60,6 +89,7 @@ public class BaseVideoMode : MonoBehaviour
         leftFlipperDown = false;
         rightFlipperDown = false;
         OnModeStarted();
+        Debug.Log($"[VideoMode] Started (bound to '{boundModeName}')");
     }
 
     public void EndMode()
@@ -69,6 +99,7 @@ public class BaseVideoMode : MonoBehaviour
         leftFlipperDown = false;
         rightFlipperDown = false;
         OnModeEnded();
+        Debug.Log($"[VideoMode] Ended (bound to '{boundModeName}')");
 
         // Optionally notify MPF
         if (BcpServer.Instance != null && BcpServer.Instance.ClientConnected)
