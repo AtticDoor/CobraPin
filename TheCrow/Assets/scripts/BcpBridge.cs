@@ -247,11 +247,25 @@ public class BcpBridge : MonoBehaviour
                 SwitchStateCache.Set(name, active);
             }
 
-            // Apply mode state updates to the cache
+            // Apply mode state updates to the cache + start/end Unity video mode
+            // NOTE: temporary blunt wiring — starts the first BaseVideoMode found.
+            // Replace with a proper mode-to-component map later.
             while (_pendingModeStates.Count > 0)
             {
                 var (name, state) = _pendingModeStates.Dequeue();
                 ModeStateCache.Set(name, state);
+
+                if (name == "spittoon")
+                {
+                    var videoMode = FindObjectOfType<BaseVideoMode>();
+                    if (videoMode != null)
+                    {
+                        if (state == ModeState.Active && !videoMode.isActive)
+                            videoMode.StartMode();
+                        else if (state == ModeState.Inactive && videoMode.isActive)
+                            videoMode.EndMode();
+                    }
+                }
             }
 
             while (_pendingModes.Count > 0)
