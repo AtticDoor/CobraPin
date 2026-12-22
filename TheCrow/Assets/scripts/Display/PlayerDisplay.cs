@@ -21,10 +21,15 @@ public class PlayerDisplay : MonoBehaviour
     public void Init(int index, string displayName)
     {
         PlayerIndex = index;
-        if (nameText) nameText.text = displayName;
+        SetName(displayName);
         SetScore(0);
         SetBall(1);
         SetCurrent(false);
+    }
+
+    public void SetName(string name)
+    {
+        if (nameText) nameText.text = name;
     }
 
     public void SetCurrent(bool isCurrent)
