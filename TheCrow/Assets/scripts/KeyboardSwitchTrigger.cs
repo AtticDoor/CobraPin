@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 /// <summary>
 /// Sends switch and trigger messages from the keyboard.
 /// Prefers BcpBridge (the active listener on port 5050); falls back to BcpServer if present.
+/// Also writes directly to SwitchStateCache so local testing works without waiting for an MPF echo.
 /// </summary>
 public class KeyboardSwitchTrigger : MonoBehaviour
 {
@@ -96,6 +97,9 @@ public class KeyboardSwitchTrigger : MonoBehaviour
 
     private void SendSwitch(string switchName, int state)
     {
+        // Update the local cache immediately so video modes respond without waiting for MPF echo
+        SwitchStateCache.Set(switchName, state == 1);
+
         string msg = $"switch?name={switchName}&state={state}";
         if (_bridge != null)
         {
