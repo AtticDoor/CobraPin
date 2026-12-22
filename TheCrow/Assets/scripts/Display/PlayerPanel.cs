@@ -1,8 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Holds the 4 PlayerDisplay slots.
-/// Call SetCurrentPlayer / SetScore / SetBall from BCP or game logic.
+/// Holds the 4 PlayerDisplay slots and keeps them in sync with PlayerStateCache.
 /// </summary>
 public class PlayerPanel : MonoBehaviour
 {
@@ -13,59 +12,47 @@ public class PlayerPanel : MonoBehaviour
     [Tooltip("If true, inactive players are hidden instead of just scaled down")]
     public bool hideInactive = false;
 
-    private int _currentPlayer = 0;
-    private int _activeCount = 1;
-
     private void Start()
     {
         for (int i = 0; i < players.Length; i++)
         {
             if (players[i] != null)
-                players[i].Init(i, $"P{i + 1}");
+                players[i].Init(i, PlayerStateCache.GetName(i));
         }
-        SetActivePlayerCount(1);
-        SetCurrentPlayer(0);
+        Refresh();
     }
 
-    /// <summary>0-based index of the player who is up.</summary>
-    public void SetCurrentPlayer(int index)
+    private void OnEnable()
     {
-        _currentPlayer = Mathf.Clamp(index, 0, players.Length - 1);
-        for (int i = 0; i < players.Length; i++)
-        {
-            if (players[i] == null) continue;
-            bool isCurrent = (i == _currentPlayer);
-            players[i].SetCurrent(isCurrent);
-
-            if (hideInactive)
-                players[i].SetVisible(i < _activeCount);
-        }
+        PlayerStateCache.Changed += Refresh;
+        Refresh();
     }
 
-    /// <summary>How many players are in the game (1-4). Affects visibility if hideInactive is on.</summary>
-    public void SetActivePlayerCount(int count)
+    private void OnDisable()
     {
-        _activeCount = Mathf.Clamp(count, 1, players.Length);
+        PlayerStateCache.Changed -= Refresh;
+    }
+
+    public void Refresh()
+    {
+        int current = PlayerStateCache.CurrentPlayer;
+        int count = PlayerStateCache.PlayerCount;
+
         for (int i = 0; i < players.Length; i++)
         {
-            if (players[i] == null) continue;
+            var slot = players[i];
+            if (slot == null) continue;
+
+            slot.SetName(PlayerStateCache.GetName(i));
+            slot.SetScore(PlayerStateCache.GetScore(i));
+            slot.SetBall(PlayerStateCache.GetBall(i));
+            slot.SetCurrent(i == current);
+
             if (hideInactive)
-                players[i].SetVisible(i < _activeCount);
+                slot.SetVisible(i < count);
             else
-                players[i].SetVisible(true);
+                slot.SetVisible(true);
         }
-    }
-
-    public void SetScore(int playerIndex, long score)
-    {
-        if (playerIndex < 0 || playerIndex >= players.Length) return;
-        players[playerIndex]?.SetScore(score);
-    }
-
-    public void SetBall(int playerIndex, int ball)
-    {
-        if (playerIndex < 0 || playerIndex >= players.Length) return;
-        players[playerIndex]?.SetBall(ball);
     }
 
     public void Show(bool show)
