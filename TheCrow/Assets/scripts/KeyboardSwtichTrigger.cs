@@ -3,6 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/// <summary>
+/// Sends switch and trigger messages from the keyboard.
+/// Prefers BcpBridge (the active listener on port 5050); falls back to BcpServer if present.
+/// </summary>
 public class KeyboardSwitchTrigger : MonoBehaviour
 {
     // switch name, or null for events; bool = isToggle
@@ -17,6 +21,7 @@ public class KeyboardSwitchTrigger : MonoBehaviour
         { Key.W, ("s_right_slingshot", null, false) },
         { Key.E, ("s_shark_scoop", null, false) },
         { Key.V, ("s_ball_launch_button", null, false) },
+        { Key.B, ("s_vuk_left", null, true) },
         { Key.S, ("s_start_btn", null, false) },
         { Key.Q, ("s_right_inlane", null, false) },
         { Key.Digit1, ("s_trough1", null, true) },
@@ -33,10 +38,15 @@ public class KeyboardSwitchTrigger : MonoBehaviour
     private readonly Dictionary<string, bool> _toggleState = new();
     private const float PulseTime = 0.12f;
 
+    private BcpBridge _bridge;
+
+    private void Awake()
+    {
+        _bridge = FindObjectOfType<BcpBridge>();
+    }
+
     private void Update()
     {
-        if (BcpServer.Instance == null) return;
-
         var keyboard = Keyboard.current;
         if (keyboard == null) return;
 
@@ -48,7 +58,7 @@ public class KeyboardSwitchTrigger : MonoBehaviour
 
             if (ev != null)
             {
-                BcpServer.Instance.Send(BcpMessage.TriggerMessage(ev));
+                SendTrigger(ev);
                 continue;
             }
 
@@ -56,37 +66,65 @@ public class KeyboardSwitchTrigger : MonoBehaviour
             {
                 bool next = !_toggleState.GetValueOrDefault(sw);
                 _toggleState[sw] = next;
-                BcpServer.Instance.Send(BcpMessage.SwitchMessage(sw, next ? 1 : 0));
+                SendSwitch(sw, next ? 1 : 0);
             }
             else
             {
-                BcpServer.Instance.Send(BcpMessage.SwitchMessage(sw, 1));
+                SendSwitch(sw, 1);
                 StartCoroutine(Release(sw));
             }
         }
 
-        if (keyboard.f1Key.wasPressedThisFrame)  BcpServer.Instance.Send(BcpMessage.TriggerMessage("test_flipper_left"));
-        if (keyboard.f2Key.wasPressedThisFrame)  BcpServer.Instance.Send(BcpMessage.TriggerMessage("test_flipper_right"));
-        if (keyboard.f3Key.wasPressedThisFrame)  BcpServer.Instance.Send(BcpMessage.TriggerMessage("test_flipper_upper_right"));
-        if (keyboard.f4Key.wasPressedThisFrame)  BcpServer.Instance.Send(BcpMessage.TriggerMessage("test_trough_upkicker"));
-        if (keyboard.f5Key.wasPressedThisFrame)  BcpServer.Instance.Send(BcpMessage.TriggerMessage("test_3bank_reset"));
-        if (keyboard.f6Key.wasPressedThisFrame)  BcpServer.Instance.Send(BcpMessage.TriggerMessage("test_gate_left_pulse"));
-        if (keyboard.f7Key.wasPressedThisFrame)  BcpServer.Instance.Send(BcpMessage.TriggerMessage("test_gate_right_pulse"));
-        if (keyboard.f8Key.wasPressedThisFrame)  BcpServer.Instance.Send(BcpMessage.TriggerMessage("test_vuk_left"));
-        if (keyboard.f9Key.wasPressedThisFrame)  BcpServer.Instance.Send(BcpMessage.TriggerMessage("test_auto_launch"));
-        if (keyboard.f10Key.wasPressedThisFrame) BcpServer.Instance.Send(BcpMessage.TriggerMessage("test_slingshot_right"));
-        if (keyboard.f11Key.wasPressedThisFrame) BcpServer.Instance.Send(BcpMessage.TriggerMessage("test_slingshot_left"));
+        if (keyboard.f1Key.wasPressedThisFrame)  SendTrigger("test_flipper_left");
+        if (keyboard.f2Key.wasPressedThisFrame)  SendTrigger("test_flipper_right");
+        if (keyboard.f3Key.wasPressedThisFrame)  SendTrigger("test_flipper_upper_right");
+        if (keyboard.f4Key.wasPressedThisFrame)  SendTrigger("test_trough_upkicker");
+        if (keyboard.f5Key.wasPressedThisFrame)  SendTrigger("test_3bank_reset");
+        if (keyboard.f6Key.wasPressedThisFrame)  SendTrigger("test_gate_left_pulse");
+        if (keyboard.f7Key.wasPressedThisFrame)  SendTrigger("test_gate_right_pulse");
+        if (keyboard.f8Key.wasPressedThisFrame)  SendTrigger("test_vuk_left");
+        if (keyboard.f9Key.wasPressedThisFrame)  SendTrigger("test_auto_launch");
+        if (keyboard.f10Key.wasPressedThisFrame) SendTrigger("test_slingshot_right");
+        if (keyboard.f11Key.wasPressedThisFrame) SendTrigger("test_slingshot_left");
         if (keyboard.f12Key.wasPressedThisFrame)
         {
-            BcpServer.Instance.Send(BcpMessage.TriggerMessage("test_pop_bottom"));
-            BcpServer.Instance.Send(BcpMessage.TriggerMessage("test_pop_left"));
-            BcpServer.Instance.Send(BcpMessage.TriggerMessage("test_pop_right"));
+            SendTrigger("test_pop_bottom");
+            SendTrigger("test_pop_left");
+            SendTrigger("test_pop_right");
+        }
+    }
+
+    private void SendSwitch(string switchName, int state)
+    {
+        string msg = $"switch?name={switchName}&state={state}";
+        if (_bridge != null)
+        {
+            _bridge.Send(msg);
+            return;
+        }
+        if (BcpServer.Instance != null && BcpServer.Instance.ClientConnected)
+        {
+            BcpServer.Instance.Send(BcpMessage.SwitchMessage(switchName, state));
+        }
+    }
+
+    private void SendTrigger(string eventName)
+    {
+        string msg = $"trigger?name={eventName}";
+        if (_bridge != null)
+        {
+            _bridge.Send(msg);
+            return;
+        }
+        if (BcpServer.Instance != null && BcpServer.Instance.ClientConnected)
+        {
+            BcpServer.Instance.Send(BcpMessage.TriggerMessage(eventName));
         }
     }
 
     private IEnumerator Release(string sw)
     {
         yield return new WaitForSeconds(PulseTime);
-        BcpServer.Instance.Send(BcpMessage.SwitchMessage(sw, 0));
+        SendSwitch(sw, 0);
     }
 }
