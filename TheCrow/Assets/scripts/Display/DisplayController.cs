@@ -4,7 +4,7 @@ using UnityEngine.Video;
 
 /// <summary>
 /// Owns the persistent display pieces (video + player panel).
-/// Modes call into this instead of enabling/disabling their own objects.
+/// Listens for mode starts and shows/hides attract vs game UI.
 /// </summary>
 public class DisplayController : MonoBehaviour
 {
@@ -29,6 +29,45 @@ public class DisplayController : MonoBehaviour
             return;
         }
         Instance = this;
+    }
+
+    private void OnEnable()
+    {
+        BcpBridge.OnModeStart += OnModeStart;
+    }
+
+    private void OnDisable()
+    {
+        BcpBridge.OnModeStart -= OnModeStart;
+    }
+
+    private void Start()
+    {
+        // Default to attract until a game starts
+        ShowAttract(true);
+    }
+
+    private void OnModeStart(string modeName)
+    {
+        Debug.Log("[Display] Mode started: " + modeName);
+
+        switch (modeName)
+        {
+            case "attract":
+                ShowAttract(true);
+                break;
+
+            case "base":
+            case "game":
+                ShowAttract(false);
+                break;
+
+            // Video modes (spittoon, etc.) keep the player panel visible.
+            // The mode GameObject itself handles its own assets.
+            default:
+                ShowAttract(false);
+                break;
+        }
     }
 
     // ---------- Video ----------
