@@ -34,6 +34,10 @@ public class BcpBridge : MonoBehaviour
     private readonly Queue<string> _pendingModes = new();
     private Process _mpf;
 
+    // Queues for main-thread cache updates
+    private readonly Queue<(string name, bool active)> _pendingSwitches = new();
+    private readonly Queue<(string name, ModeState state)> _pendingModeStates = new();
+
     private readonly Queue<string> _logQueue = new();
     private readonly object _logLock = new();
 
@@ -71,7 +75,6 @@ public class BcpBridge : MonoBehaviour
 
     void Start()
     {
-
         KillMpf();
         lastLog = "Start() entered";
         UnityEngine.Debug.Log("[BCP] Start() entered");
@@ -132,13 +135,16 @@ public class BcpBridge : MonoBehaviour
                         Send("hello?version=1.1");
                         Send("register_trigger?event=mode_start");
                         Send("register_trigger?event=mode_started");
+                        Send("register_trigger?event=mode_stop");
+                        Send("register_trigger?event=mode_stopped");
                         Send("register_trigger?event=player_score");
                         Send("register_trigger?event=player_variable");
                         Send("register_trigger?event=ball_started");
                         Send("register_trigger?event=game_started");
                         Send("monitor_start?category=player_vars");
                         Send("monitor_start?category=modes");
-                        Log("monitoring player_vars and modes");
+                        Send("monitor_start?category=switches");   // <-- new
+                        Log("monitoring player_vars, modes, and switches");
 
                         Log("registered");
                         continue;
@@ -151,10 +157,24 @@ public class BcpBridge : MonoBehaviour
                         continue;
                     }
 
+                    // Switch messages: switch?name=s_flipper_left&state=1
+                    if (line.StartsWith("switch?", StringComparison.OrdinalIgnoreCase))
+                    {
+                        string swName = Get(line, "name");
+                        string stateStr = Get(line, "state");
+                        if (!string.IsNullOrEmpty(swName) && int.TryParse(stateStr, out int st))
+                        {
+                            lock (_lock) _pendingSwitches.Enqueue((swName, st == 1));
+                            Log($"queued switch {swName} = {st}");
+                        }
+                        continue;
+                    }
+
                     // Queue mode changes for the main thread
                     if (line.Contains("trigger?name=game_started") || line.Contains("trigger?name=ball_started"))
                     {
                         lock (_lock) _pendingModes.Enqueue("base");
+                        lock (_lock) _pendingModeStates.Enqueue(("base", ModeState.Active));
                         Log("queued base");
                     }
 
@@ -170,13 +190,28 @@ public class BcpBridge : MonoBehaviour
 
                     // Robust mode_start handling
                     if (line.StartsWith("mode_start", StringComparison.OrdinalIgnoreCase) ||
-                        line.Contains("mode_start?"))
+                        line.Contains("mode_start?") ||
+                        line.Contains("mode_started"))
                     {
                         string name = Get(line, "name");
                         if (!string.IsNullOrEmpty(name))
                         {
                             lock (_lock) _pendingModes.Enqueue(name);
+                            lock (_lock) _pendingModeStates.Enqueue((name, ModeState.Active));
                             Log("queued mode_start: " + name);
+                        }
+                    }
+
+                    // mode_stop / mode_stopped
+                    if (line.StartsWith("mode_stop", StringComparison.OrdinalIgnoreCase) ||
+                        line.Contains("mode_stop?") ||
+                        line.Contains("mode_stopped"))
+                    {
+                        string name = Get(line, "name");
+                        if (!string.IsNullOrEmpty(name))
+                        {
+                            lock (_lock) _pendingModeStates.Enqueue((name, ModeState.Inactive));
+                            Log("queued mode_stop: " + name);
                         }
                     }
                 }
@@ -233,6 +268,20 @@ public class BcpBridge : MonoBehaviour
 
         lock (_lock)
         {
+            // Apply switch updates to the cache
+            while (_pendingSwitches.Count > 0)
+            {
+                var (name, active) = _pendingSwitches.Dequeue();
+                SwitchStateCache.Set(name, active);
+            }
+
+            // Apply mode state updates to the cache
+            while (_pendingModeStates.Count > 0)
+            {
+                var (name, state) = _pendingModeStates.Dequeue();
+                ModeStateCache.Set(name, state);
+            }
+
             while (_pendingModes.Count > 0)
             {
                 string mode = _pendingModes.Dequeue();
@@ -298,7 +347,6 @@ public class BcpBridge : MonoBehaviour
         try { _listener?.Stop(); } catch { }
         if (_mpf != null && !_mpf.HasExited) _mpf.Kill();
     }
-
 
     void OnApplicationQuit()
     {
