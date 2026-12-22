@@ -36,6 +36,7 @@ public class BcpBridge : MonoBehaviour
     // Queues for main-thread cache updates
     private readonly Queue<(string name, bool active)> _pendingSwitches = new();
     private readonly Queue<(string name, ModeState state)> _pendingModeStates = new();
+    private readonly Queue<Action> _pendingPlayerActions = new();
 
     private readonly Queue<string> _logQueue = new();
     private readonly object _logLock = new();
@@ -113,11 +114,11 @@ public class BcpBridge : MonoBehaviour
                         Send("register_trigger?event=player_variable");
                         Send("register_trigger?event=ball_started");
                         Send("register_trigger?event=game_started");
+                        Send("register_trigger?event=player_turn_started");
                         Send("monitor_start?category=player_vars");
                         Send("monitor_start?category=modes");
                         Send("monitor_start?category=switches");
                         Log("monitoring player_vars, modes, and switches");
-
                         Log("registered");
                         continue;
                     }
@@ -129,7 +130,7 @@ public class BcpBridge : MonoBehaviour
                         continue;
                     }
 
-                    // Switch messages: switch?name=s_flipper_left&state=1
+                    // Switch messages
                     if (line.StartsWith("switch?", StringComparison.OrdinalIgnoreCase))
                     {
                         string swName = Get(line, "name");
@@ -142,6 +143,9 @@ public class BcpBridge : MonoBehaviour
                         continue;
                     }
 
+                    // ---- Player data ----
+                    ParsePlayerMessage(line);
+
                     // Queue mode changes for the main thread
                     if (line.Contains("trigger?name=game_started") || line.Contains("trigger?name=ball_started"))
                     {
@@ -150,7 +154,7 @@ public class BcpBridge : MonoBehaviour
                         Log("queued base");
                     }
 
-                    if (line.IndexOf("score", StringComparison.OrdinalIgnoreCase) >= 0)
+                    if (line.IndexOf("score", StringComparison.OrdinalIgnoreCase) >= 0 && !line.Contains("player_score") && !line.Contains("player_variable"))
                     {
                         var v = Get(line, "value") ?? Get(line, "score");
                         if (v != null && int.TryParse(v, out _))
@@ -200,6 +204,85 @@ public class BcpBridge : MonoBehaviour
         }
     }
 
+    void ParsePlayerMessage(string line)
+    {
+        // player_score?player_num=1&value=12345
+        if (line.Contains("player_score"))
+        {
+            int player = ParsePlayerIndex(line);
+            string val = Get(line, "value") ?? Get(line, "score");
+            if (player >= 0 && long.TryParse(val, out long score))
+            {
+                lock (_lock) _pendingPlayerActions.Enqueue(() => PlayerStateCache.SetScore(player, score));
+                Log($"queued score P{player + 1}={score}");
+            }
+            return;
+        }
+
+        // player_variable?name=ball&value=2&player_num=1
+        // player_variable?name=name&value=...&player_num=1
+        // player_variable?name=score&value=...&player_num=1
+        if (line.Contains("player_variable"))
+        {
+            int player = ParsePlayerIndex(line);
+            string varName = Get(line, "name");
+            string val = Get(line, "value");
+            if (player < 0 || string.IsNullOrEmpty(varName)) return;
+
+            if (varName == "score" && long.TryParse(val, out long score))
+                lock (_lock) _pendingPlayerActions.Enqueue(() => PlayerStateCache.SetScore(player, score));
+            else if (varName == "ball" && int.TryParse(val, out int ball))
+                lock (_lock) _pendingPlayerActions.Enqueue(() => PlayerStateCache.SetBall(player, ball));
+            else if (varName == "name" && !string.IsNullOrEmpty(val))
+                lock (_lock) _pendingPlayerActions.Enqueue(() => PlayerStateCache.SetName(player, val));
+
+            return;
+        }
+
+        // player_turn_started?player_num=1
+        if (line.Contains("player_turn_started"))
+        {
+            int player = ParsePlayerIndex(line);
+            if (player >= 0)
+                lock (_lock) _pendingPlayerActions.Enqueue(() => PlayerStateCache.SetCurrentPlayer(player));
+            return;
+        }
+
+        // ball_started?player_num=1&ball=2
+        if (line.Contains("ball_started"))
+        {
+            int player = ParsePlayerIndex(line);
+            string ballStr = Get(line, "ball");
+            if (player >= 0)
+            {
+                lock (_lock) _pendingPlayerActions.Enqueue(() => PlayerStateCache.SetCurrentPlayer(player));
+                if (int.TryParse(ballStr, out int ball))
+                    lock (_lock) _pendingPlayerActions.Enqueue(() => PlayerStateCache.SetBall(player, ball));
+            }
+            return;
+        }
+
+        // game_started?num_players=2  (or players=)
+        if (line.Contains("game_started"))
+        {
+            string n = Get(line, "num_players") ?? Get(line, "players") ?? Get(line, "player_count");
+            if (int.TryParse(n, out int count))
+                lock (_lock) _pendingPlayerActions.Enqueue(() => PlayerStateCache.SetPlayerCount(count));
+            else
+                lock (_lock) _pendingPlayerActions.Enqueue(() => PlayerStateCache.Reset());
+            return;
+        }
+    }
+
+    int ParsePlayerIndex(string line)
+    {
+        // MPF player numbers are 1-based
+        string p = Get(line, "player_num") ?? Get(line, "player");
+        if (int.TryParse(p, out int n) && n >= 1)
+            return n - 1;
+        return -1;
+    }
+
     string Get(string line, string key)
     {
         foreach (var p in line.Split('&'))
@@ -240,16 +323,12 @@ public class BcpBridge : MonoBehaviour
 
         lock (_lock)
         {
-            // Apply switch updates to the cache
             while (_pendingSwitches.Count > 0)
             {
                 var (name, active) = _pendingSwitches.Dequeue();
                 SwitchStateCache.Set(name, active);
             }
 
-            // Apply mode state updates to the cache + start/end Unity video mode
-            // NOTE: temporary blunt wiring — starts the first BaseVideoMode found.
-            // Replace with a proper mode-to-component map later.
             while (_pendingModeStates.Count > 0)
             {
                 var (name, state) = _pendingModeStates.Dequeue();
@@ -266,6 +345,12 @@ public class BcpBridge : MonoBehaviour
                             videoMode.EndMode();
                     }
                 }
+            }
+
+            while (_pendingPlayerActions.Count > 0)
+            {
+                var action = _pendingPlayerActions.Dequeue();
+                action?.Invoke();
             }
 
             while (_pendingModes.Count > 0)
@@ -309,7 +394,6 @@ public class BcpBridge : MonoBehaviour
             try { _mpf.Kill(); } catch { }
         }
 
-        // kill any leftover mpf or python processes that look like MPF
         try
         {
             foreach (var p in Process.GetProcessesByName("mpf"))
