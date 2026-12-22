@@ -24,11 +24,6 @@ public class BaseVideoMode : MonoBehaviour
     public bool leftFlipperDown { get; private set; }
     public bool rightFlipperDown { get; private set; }
 
-    // Optional local keyboard testing (new Input System)
-    [Header("Debug Input")]
-    public Key leftKey = Key.LeftArrow;
-    public Key rightKey = Key.RightArrow;
-
     protected virtual void Start()
     {
         isActive = false;
@@ -55,12 +50,12 @@ public class BaseVideoMode : MonoBehaviour
         bool left  = SwitchStateCache.LeftFlipper;
         bool right = SwitchStateCache.RightFlipper;
 
-        // Keyboard fallback via the new Input System (old Input.GetKey is usually disabled)
+        // Keyboard fallback via safe properties (avoids serialized Key enum mismatches)
         var kb = Keyboard.current;
         if (kb != null)
         {
-            if (kb[leftKey].isPressed)  left  = true;
-            if (kb[rightKey].isPressed) right = true;
+            if (kb.leftArrowKey.isPressed)  left  = true;
+            if (kb.rightArrowKey.isPressed) right = true;
         }
 
         leftFlipperDown  = left;
