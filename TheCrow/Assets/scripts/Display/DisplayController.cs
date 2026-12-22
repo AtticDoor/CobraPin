@@ -1,10 +1,11 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Video;
+using System.Collections.Generic;
 
 /// <summary>
-/// Owns the persistent display pieces (video + player panel).
-/// Listens for mode starts and shows/hides attract vs game UI.
+/// Owns the persistent display pieces (shared video + player panel).
+/// Activates the matching ModeOverlay when a mode starts.
 /// </summary>
 public class DisplayController : MonoBehaviour
 {
@@ -17,9 +18,10 @@ public class DisplayController : MonoBehaviour
     [Header("Players")]
     public PlayerPanel playerPanel;
 
-    [Header("Layers")]
-    public GameObject attractLayer;
-    public GameObject modeOverlayRoot;   // parent for mode-specific interactive UI
+    [Header("Mode Overlays")]
+    public List<ModeOverlay> overlays = new List<ModeOverlay>();
+
+    private ModeOverlay _currentOverlay;
 
     private void Awake()
     {
@@ -43,57 +45,41 @@ public class DisplayController : MonoBehaviour
 
     private void Start()
     {
-        // Default to attract until a game starts
-        ShowAttract(true);
+        // Hide all overlays at start
+        foreach (var o in overlays)
+            if (o) o.gameObject.SetActive(false);
+
+        // Default to attract if present
+        ActivateOverlay("attract");
     }
 
     private void OnModeStart(string modeName)
     {
         Debug.Log("[Display] Mode started: " + modeName);
+        ActivateOverlay(modeName);
+    }
 
-        switch (modeName)
+    private void ActivateOverlay(string modeName)
+    {
+        // Deactivate previous
+        if (_currentOverlay != null)
+            _currentOverlay.Deactivate(videoPlayer, videoDisplay);
+
+        ModeOverlay next = overlays.Find(o => o != null && o.modeName == modeName);
+        _currentOverlay = next;
+
+        if (next != null)
+            next.Activate(videoPlayer, videoDisplay);
+        else
         {
-            case "attract":
-                ShowAttract(true);
-                break;
-
-            case "base":
-            case "game":
-                ShowAttract(false);
-                break;
-
-            // Video modes (spittoon, etc.) keep the player panel visible.
-            // The mode GameObject itself handles its own assets.
-            default:
-                ShowAttract(false);
-                break;
+            // No overlay for this mode — just stop video and hide display
+            if (videoPlayer) videoPlayer.Stop();
+            if (videoDisplay) videoDisplay.gameObject.SetActive(false);
         }
-    }
 
-    // ---------- Video ----------
-
-    public void PlayLoop(VideoClip clip)
-    {
-        if (videoPlayer == null || clip == null) return;
-        videoPlayer.clip = clip;
-        videoPlayer.isLooping = true;
-        videoPlayer.Play();
-        if (videoDisplay) videoDisplay.gameObject.SetActive(true);
-    }
-
-    public void PlayOnce(VideoClip clip)
-    {
-        if (videoPlayer == null || clip == null) return;
-        videoPlayer.clip = clip;
-        videoPlayer.isLooping = false;
-        videoPlayer.Play();
-        if (videoDisplay) videoDisplay.gameObject.SetActive(true);
-    }
-
-    public void StopVideo()
-    {
-        if (videoPlayer) videoPlayer.Stop();
-        if (videoDisplay) videoDisplay.gameObject.SetActive(false);
+        // Player panel: hide in attract, show otherwise
+        bool showPlayers = modeName != "attract";
+        ShowPlayers(showPlayers);
     }
 
     // ---------- Players ----------
@@ -107,17 +93,4 @@ public class DisplayController : MonoBehaviour
     public void SetPlayerCount(int count)   => playerPanel?.SetActivePlayerCount(count);
     public void SetScore(int player, long score) => playerPanel?.SetScore(player, score);
     public void SetBall(int player, int ball)    => playerPanel?.SetBall(player, ball);
-
-    // ---------- Layers ----------
-
-    public void ShowAttract(bool show)
-    {
-        if (attractLayer) attractLayer.SetActive(show);
-        ShowPlayers(!show);   // hide players in attract, show them in game
-    }
-
-    public void SetModeOverlayActive(bool active)
-    {
-        if (modeOverlayRoot) modeOverlayRoot.SetActive(active);
-    }
 }
