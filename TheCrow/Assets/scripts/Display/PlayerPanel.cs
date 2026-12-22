@@ -62,13 +62,13 @@ public class PlayerPanel : MonoBehaviour
 
     public void SetCurrentPlayer(int index)
     {
-        PlayerStateCache.CurrentPlayer = index;
+        PlayerStateCache.SetCurrentPlayer(index);
         Refresh();
     }
 
     public void SetActivePlayerCount(int count)
     {
-        PlayerStateCache.PlayerCount = count;
+        PlayerStateCache.SetPlayerCount(count);
         Refresh();
     }
 
