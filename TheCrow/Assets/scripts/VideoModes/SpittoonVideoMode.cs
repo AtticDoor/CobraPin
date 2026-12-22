@@ -1,11 +1,16 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// Spittoon video mode.
+/// Bucket and falling-object template are children of this GameObject.
+/// Enabling/disabling this object shows/hides the whole mode.
+/// </summary>
 public class SpittoonMode : BaseVideoMode
 {
-    [Header("Spittoon")]
+    [Header("Spittoon (children of this object)")]
     public Transform bucket;
-    public GameObject fallingPrefab;
+    public GameObject fallingPrefab;          // child template (disabled) or prefab
     public float moveSpeed = 8f;
     public float spawnInterval = 1.2f;
 
@@ -17,17 +22,20 @@ public class SpittoonMode : BaseVideoMode
     {
         bucketX = 0f;
         spawnTimer = 0.5f;
+
         if (bucket != null)
         {
             bucket.gameObject.SetActive(true);
-            bucket.position = new Vector3(0f, -3f, 0f);
+            bucket.localPosition = new Vector3(0f, -3f, 0f);
         }
+
+        // Hide the template if it lives in the hierarchy
+        if (fallingPrefab != null && fallingPrefab.transform.IsChildOf(transform))
+            fallingPrefab.SetActive(false);
     }
 
     protected override void OnModeEnded()
     {
-        if (bucket != null) bucket.gameObject.SetActive(false);
-
         for (int i = _falling.Count - 1; i >= 0; i--)
         {
             if (_falling[i] != null)
@@ -38,10 +46,9 @@ public class SpittoonMode : BaseVideoMode
 
     protected override void Update()
     {
-        base.Update(); // keeps flipper state updated
+        base.Update();
         if (!isActive) return;
 
-        // Move bucket with flippers
         float dir = 0f;
         if (leftFlipperDown) dir -= 1f;
         if (rightFlipperDown) dir += 1f;
@@ -50,10 +57,9 @@ public class SpittoonMode : BaseVideoMode
         {
             bucketX += dir * moveSpeed * Time.deltaTime;
             bucketX = Mathf.Clamp(bucketX, -6f, 6f);
-            bucket.position = new Vector3(bucketX, bucket.position.y, bucket.position.z);
+            bucket.localPosition = new Vector3(bucketX, bucket.localPosition.y, bucket.localPosition.z);
         }
 
-        // Spawn
         spawnTimer -= Time.deltaTime;
         if (spawnTimer <= 0f)
         {
@@ -66,7 +72,8 @@ public class SpittoonMode : BaseVideoMode
     {
         if (fallingPrefab == null) return;
         float x = Random.Range(-5.5f, 5.5f);
-        var obj = Instantiate(fallingPrefab, new Vector3(x, 5f, 0f), Quaternion.identity);
+        var obj = Instantiate(fallingPrefab, new Vector3(x, 5f, 0f), Quaternion.identity, transform);
+        obj.SetActive(true);
         _falling.Add(obj);
     }
 }
