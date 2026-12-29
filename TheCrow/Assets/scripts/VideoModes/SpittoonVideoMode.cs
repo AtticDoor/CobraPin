@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -5,6 +6,7 @@ using UnityEngine;
 /// Spittoon video mode.
 /// Bucket and falling-object template are children of this GameObject.
 /// Enabling/disabling this object shows/hides the whole mode.
+/// Unity owns the end of this mode and posts the stop event back to MPF.
 /// </summary>
 public class SpittoonMode : BaseVideoMode
 {
@@ -14,14 +16,22 @@ public class SpittoonMode : BaseVideoMode
     public float moveSpeed = 8f;
     public float spawnInterval = 1.2f;
 
+    [Header("End conditions (Unity-owned)")]
+    public float modeDuration = 10f;          // hard timeout for now
+    // public int requiredCatches = 5;        // future: end early if not enough catches
+
     private float spawnTimer;
     private float bucketX;
+    private float modeTimer;
+    private bool ending;
     private readonly List<GameObject> _falling = new();
 
     protected override void OnModeStarted()
     {
         bucketX = 0f;
         spawnTimer = 0.5f;
+        modeTimer = modeDuration;
+        ending = false;
 
         if (bucket != null)
         {
@@ -42,12 +52,23 @@ public class SpittoonMode : BaseVideoMode
                 Destroy(_falling[i]);
         }
         _falling.Clear();
+        ending = false;
     }
 
     protected override void Update()
     {
         base.Update();
-        if (!isActive) return;
+        if (!isActive || ending) return;
+
+        // Unity-owned timeout
+        modeTimer -= Time.deltaTime;
+        if (modeTimer <= 0f)
+        {
+            EndModeFromUnity();
+            return;
+        }
+
+        // Future: if (catches < requiredCatches && someCondition) EndModeFromUnity();
 
         float dir = 0f;
         if (leftFlipperDown) dir -= 1f;
@@ -65,6 +86,29 @@ public class SpittoonMode : BaseVideoMode
         {
             Spawn();
             spawnTimer = spawnInterval;
+        }
+    }
+
+    /// <summary>
+    /// Unity decides the mode is over and tells MPF to stop it.
+    /// MPF will then post mode_stop, which flows back through BcpBridge
+    /// and calls EndMode() on us.
+    /// </summary>
+    public void EndModeFromUnity()
+    {
+        if (ending) return;
+        ending = true;
+
+        var bridge = FindObjectOfType<BcpBridge>();
+        if (bridge != null)
+        {
+            bridge.Send("trigger?name=spittoon_mode_ended");
+            Debug.Log("[Spittoon] Unity posted spittoon_mode_ended");
+        }
+        else
+        {
+            Debug.LogWarning("[Spittoon] No BcpBridge found; ending locally only");
+            EndMode();
         }
     }
 
