@@ -27,6 +27,7 @@ coils:
 #     number: 0-0-14 #1-0-1
 #     default_pulse_ms: 20
   c_trough_upkicker:        #2L
+     allow_enable: true
      number: 0-0-13 #1-0-2
      default_pulse_ms: 40
 #  c_0-0-12
@@ -34,6 +35,7 @@ coils:
 #    default_pulse_ms: 30      
 # c_flipper_upper_right: 0-0-0
   c_3bank_reset:
+    allow_enable: true
     number: 0-0-11 
     default_pulse_ms: 40 
 # c_flipper_right: 0-0-10 
@@ -43,20 +45,24 @@ coils:
      
   #BANK B   
   c_ctrl_gate_left:
+    allow_enable: true
     number: 0-0-1
     default_pulse_ms: 20
     default_hold_power: 0.2
   c_ctrl_gate_right:
+    allow_enable: true
     number: 0-0-2
     default_pulse_ms: 20
     default_hold_power: 0.2 
 # c_unused: 0-0-3     
 # c_unused: 0-0-4   
   c_vuk_left:              
+    allow_enable: true
     number: 0-0-5
     default_pulse_ms: 30 #current_player.l_vuk_power
     #bumper_hits     
   c_auto_launch:          
+    allow_enable: true
     number: 0-0-6
     default_pulse_ms: 20
     default_hold_power: 0.1
@@ -66,21 +72,26 @@ coils:
   #BANK C
    
   c_pop_left:            #17
+    allow_enable: true
     number: 1-0-1 
     default_pulse_ms: 20  
   c_pop_bottom:          #18
+    allow_enable: true
     number: 1-0-2
     default_pulse_ms: 20  
   c_pop_right:           #19
+    allow_enable: true
     number: 1-0-3
     default_pulse_ms: 20  
 # c_unused: 1-0-4
 # c_unused: 1-0-5
 # c_unused: 1-0-6
   c_right_slingshot:        #21
+    allow_enable: true
     number: 1-0-7
     default_pulse_ms: 20  
   c_left_slingshot:         #20
+    allow_enable: true
     number: 1-0-0
     default_pulse_ms: 20  
     
