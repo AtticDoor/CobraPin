@@ -13,8 +13,6 @@ public class KeyboardSwitchTrigger : MonoBehaviour
     // switch name, or null for events; bool = isToggle
     private readonly Dictionary<Key, (string switchName, string eventName, bool toggle)> _map = new()
     {
-        { Key.Z, ("s_flipper_left", null, true) },
-        { Key.X, ("s_flipper_right", null, false) },
         { Key.C, ("s_shooter_lane", null, false) },
         { Key.G, ("s_pop_bottom", null, false) },
         { Key.H, ("s_5bank_middle", null, false) },
@@ -75,6 +73,13 @@ public class KeyboardSwitchTrigger : MonoBehaviour
                 StartCoroutine(Release(sw));
             }
         }
+
+        // Flippers: hold switch while key is down, release on key up
+        if (keyboard.zKey.wasPressedThisFrame)  SendSwitch("s_flipper_left", 1);
+        if (keyboard.zKey.wasReleasedThisFrame) SendSwitch("s_flipper_left", 0);
+
+        if (keyboard.xKey.wasPressedThisFrame)  SendSwitch("s_flipper_right", 1);
+        if (keyboard.xKey.wasReleasedThisFrame) SendSwitch("s_flipper_right", 0);
 
         // F-keys: enable on press, disable on release
         if (keyboard.f1Key.wasPressedThisFrame)  SendTrigger("test_flipper_left_on");
