@@ -91,8 +91,16 @@ public class ModeRunner : MonoBehaviour
                 videoPlayer.clip = a.video;
                 videoPlayer.Play();
                 videoDisplay.gameObject.SetActive(true);
-                float len = a.duration > 0 ? a.duration : (float)a.video.length;
+
+                // Force a hard 10-second timeout for now (user request)
+                float len = 10f;
+                if (a.duration > 0)
+                    len = a.duration;
+                else if (a.video.length > 0 && !float.IsInfinity((float)a.video.length))
+                    len = (float)a.video.length;
+
                 yield return new WaitForSeconds(len);
+
                 videoPlayer.Stop();
                 videoDisplay.gameObject.SetActive(false);
                 break;

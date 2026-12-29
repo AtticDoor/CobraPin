@@ -4,8 +4,20 @@ mode:
   start_events: ball_ending     # start on ball ending process
   use_wait_queue: true          # delay ball ending
   priority: 500                 # determines the order of ball end modes
-  stop_events: stop_my_mode     # post this event to stop the mode and continue the ball ending process
-  duration: 10s
+  stop_events: stop_bonus
+
+timers:
+  bonus_timer:
+    start_value: 10
+    end_value: 0
+    direction: down
+    tick_interval: 1s
+    start_running: true
+    start_events: mode_bonus_started
+
+event_player:
+  timer_bonus_timer_complete:
+    - stop_bonus
   
 # variable_player:
   # ramp_shot_hit:

@@ -76,22 +76,51 @@ public class KeyboardSwitchTrigger : MonoBehaviour
             }
         }
 
-        if (keyboard.f1Key.wasPressedThisFrame)  SendTrigger("test_flipper_left");
-        if (keyboard.f2Key.wasPressedThisFrame)  SendTrigger("test_flipper_right");
-        if (keyboard.f3Key.wasPressedThisFrame)  SendTrigger("test_flipper_upper_right");
-        if (keyboard.f4Key.wasPressedThisFrame)  SendTrigger("test_trough_upkicker");
-        if (keyboard.f5Key.wasPressedThisFrame)  SendTrigger("test_3bank_reset");
-        if (keyboard.f6Key.wasPressedThisFrame)  SendTrigger("test_gate_left_pulse");
-        if (keyboard.f7Key.wasPressedThisFrame)  SendTrigger("test_gate_right_pulse");
-        if (keyboard.f8Key.wasPressedThisFrame)  SendTrigger("test_vuk_left");
-        if (keyboard.f9Key.wasPressedThisFrame)  SendTrigger("test_auto_launch");
-        if (keyboard.f10Key.wasPressedThisFrame) SendTrigger("test_slingshot_right");
-        if (keyboard.f11Key.wasPressedThisFrame) SendTrigger("test_slingshot_left");
+        // F-keys: enable on press, disable on release
+        if (keyboard.f1Key.wasPressedThisFrame)  SendTrigger("test_flipper_left_on");
+        if (keyboard.f1Key.wasReleasedThisFrame) SendTrigger("test_flipper_left_off");
+
+        if (keyboard.f2Key.wasPressedThisFrame)  SendTrigger("test_flipper_right_on");
+        if (keyboard.f2Key.wasReleasedThisFrame) SendTrigger("test_flipper_right_off");
+
+        if (keyboard.f3Key.wasPressedThisFrame)  SendTrigger("test_flipper_upper_right_on");
+        if (keyboard.f3Key.wasReleasedThisFrame) SendTrigger("test_flipper_upper_right_off");
+
+        if (keyboard.f4Key.wasPressedThisFrame)  SendTrigger("test_trough_upkicker_on");
+        if (keyboard.f4Key.wasReleasedThisFrame) SendTrigger("test_trough_upkicker_off");
+
+        if (keyboard.f5Key.wasPressedThisFrame)  SendTrigger("test_3bank_reset_on");
+        if (keyboard.f5Key.wasReleasedThisFrame) SendTrigger("test_3bank_reset_off");
+
+        if (keyboard.f6Key.wasPressedThisFrame)  SendTrigger("test_gate_left_on");
+        if (keyboard.f6Key.wasReleasedThisFrame) SendTrigger("test_gate_left_off");
+
+        if (keyboard.f7Key.wasPressedThisFrame)  SendTrigger("test_gate_right_on");
+        if (keyboard.f7Key.wasReleasedThisFrame) SendTrigger("test_gate_right_off");
+
+        if (keyboard.f8Key.wasPressedThisFrame)  SendTrigger("test_vuk_left_on");
+        if (keyboard.f8Key.wasReleasedThisFrame) SendTrigger("test_vuk_left_off");
+
+        if (keyboard.f9Key.wasPressedThisFrame)  SendTrigger("test_auto_launch_on");
+        if (keyboard.f9Key.wasReleasedThisFrame) SendTrigger("test_auto_launch_off");
+
+        if (keyboard.f10Key.wasPressedThisFrame)  SendTrigger("test_slingshot_right_on");
+        if (keyboard.f10Key.wasReleasedThisFrame) SendTrigger("test_slingshot_right_off");
+
+        if (keyboard.f11Key.wasPressedThisFrame)  SendTrigger("test_slingshot_left_on");
+        if (keyboard.f11Key.wasReleasedThisFrame) SendTrigger("test_slingshot_left_off");
+
         if (keyboard.f12Key.wasPressedThisFrame)
         {
-            SendTrigger("test_pop_bottom");
-            SendTrigger("test_pop_left");
-            SendTrigger("test_pop_right");
+            SendTrigger("test_pop_bottom_on");
+            SendTrigger("test_pop_left_on");
+            SendTrigger("test_pop_right_on");
+        }
+        if (keyboard.f12Key.wasReleasedThisFrame)
+        {
+            SendTrigger("test_pop_bottom_off");
+            SendTrigger("test_pop_left_off");
+            SendTrigger("test_pop_right_off");
         }
     }
 
