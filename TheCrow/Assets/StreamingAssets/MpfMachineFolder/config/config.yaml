@@ -86,17 +86,17 @@ flippers:
   left_flipper:
     main_coil: c_flipper_left
     activation_switch: s_flipper_left  
-    enable_events: ball_started, enableAutofire
+    enable_events: ball_started, enableAutofire, machine_reset_phase_3
     disable_events: ball_will_end, service_mode_entered, disableAutofire    
   right_flipper:
     main_coil: c_flipper_right
     activation_switch: s_flipper_right
-    enable_events: ball_started, enableAutofire
+    enable_events: ball_started, enableAutofire, machine_reset_phase_3
     disable_events: ball_will_end, service_mode_entered, disableAutofire  
   upper_right_flipper:
     main_coil: c_flipper_upper_right
     activation_switch: s_flipper_right
-    enable_events: ball_started, enableAutofire
+    enable_events: ball_started, enableAutofire, machine_reset_phase_3
     disable_events: ball_will_end, service_mode_entered, disableAutofire  
 
 ball_saves:
