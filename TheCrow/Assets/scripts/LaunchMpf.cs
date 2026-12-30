@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using System.IO;
 using UnityEngine;
 
 public class LaunchMpf : MonoBehaviour
@@ -17,24 +16,25 @@ public class LaunchMpf : MonoBehaviour
         Invoke(nameof(StartMpf), startDelay);
     }
 
-void StartMpf()
-{
-    var psi = new ProcessStartInfo
+    void StartMpf()
     {
-        FileName = "cmd.exe",
-        Arguments = "/k mpf -t",
-        WorkingDirectory = machineFolder,
-        UseShellExecute = true,
-        CreateNoWindow = false
-    };
+        // run_vpe.bat uses mpf if it is on PATH, otherwise py -m mpf.
+        var psi = new ProcessStartInfo
+        {
+            FileName = "cmd.exe",
+            Arguments = "/k run_vpe.bat",
+            WorkingDirectory = machineFolder,
+            UseShellExecute = true,
+            CreateNoWindow = false
+        };
 
-    _mpf = Process.Start(psi);
-    UnityEngine.Debug.Log("Launched MPF (window will stay open)");
-}
+        _mpf = Process.Start(psi);
+        UnityEngine.Debug.Log("Launched MPF via run_vpe.bat");
+    }
 
     void OnDestroy()
     {
         if (_mpf != null && !_mpf.HasExited)
             _mpf.Kill();
     }
-}   
+}
