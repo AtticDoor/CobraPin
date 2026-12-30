@@ -242,14 +242,6 @@
         "com.unity.modules.jsonserialize": "1.0.0"
       }
     },
-    "com.unity.textmeshpro": {
-      "version": "5.0.0",
-      "depth": 1,
-      "source": "builtin",
-      "dependencies": {
-        "com.unity.ugui": "2.0.0"
-      }
-    },
     "com.unity.timeline": {
       "version": "6.7.0",
       "depth": 2,
@@ -280,13 +272,13 @@
       }
     },
     "org.visualpinball.engine.missionpinball": {
-      "version": "0.0.1-preview.39",
+      "version": "0.0.1-preview.41",
       "depth": 0,
       "source": "registry",
       "dependencies": {
         "org.visualpinball.engine.unity": "0.0.1-preview.119",
-        "com.unity.textmeshpro": "5.0.0",
-        "com.unity.nuget.newtonsoft-json": "3.2.1"
+        "com.unity.ugui": "2.7.0",
+        "com.unity.nuget.newtonsoft-json": "3.2.2"
       },
       "url": "https://registry.visualpinball.org"
     },
