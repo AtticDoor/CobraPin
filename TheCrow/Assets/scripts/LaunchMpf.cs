@@ -18,19 +18,17 @@ public class LaunchMpf : MonoBehaviour
 
     void StartMpf()
     {
-        // py is on PATH even when the mpf script is not.
-        // /k keeps the window open so startup errors stay visible.
         var psi = new ProcessStartInfo
         {
             FileName = "cmd.exe",
-            Arguments = "/k \"cd /d " + machineFolder + " && py -m mpf -c config,config_vpe\"",
+            Arguments = "/k run_vpe.bat",
             WorkingDirectory = machineFolder,
             UseShellExecute = true,
             CreateNoWindow = false
         };
 
         _mpf = Process.Start(psi);
-        UnityEngine.Debug.Log("Launched MPF via py -m mpf -c config,config_vpe");
+        UnityEngine.Debug.Log("Launched MPF via run_vpe.bat");
     }
 
     void OnDestroy()
