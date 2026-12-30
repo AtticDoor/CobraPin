@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.IO;
 using UnityEngine;
 
 public class LaunchMpf : MonoBehaviour
@@ -18,17 +19,18 @@ public class LaunchMpf : MonoBehaviour
 
     void StartMpf()
     {
+        // Run the bat the same way a double-click does. Full path so cwd and PATH do not matter.
+        string bat = Path.Combine(machineFolder, "run_vpe.bat");
         var psi = new ProcessStartInfo
         {
-            FileName = "cmd.exe",
-            Arguments = "/k run_vpe.bat",
+            FileName = bat,
             WorkingDirectory = machineFolder,
             UseShellExecute = true,
             CreateNoWindow = false
         };
 
         _mpf = Process.Start(psi);
-        UnityEngine.Debug.Log("Launched MPF via run_vpe.bat");
+        UnityEngine.Debug.Log("Launched " + bat);
     }
 
     void OnDestroy()
