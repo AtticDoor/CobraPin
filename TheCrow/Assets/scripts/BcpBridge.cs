@@ -70,7 +70,10 @@ public class BcpBridge : MonoBehaviour
 
     void LaunchMpf()
     {
-        string args = textUi ? "/k mpf -t -v -a" : "/k mpf -v -a";
+        // py is on PATH even when the mpf script is not. config_vpe forces the virtual platform.
+        string args = textUi
+            ? "/k py -m mpf -c config,config_vpe -t -v -a"
+            : "/k py -m mpf -c config,config_vpe -v -a";
         var psi = new ProcessStartInfo
         {
             FileName = "cmd.exe",
