@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -11,6 +11,7 @@ using System.Threading;
 using System.Net.Sockets;
 using System.Text.RegularExpressions;
 using System.Net;
+using System.Diagnostics;
 
 /// <summary>
 /// Singleton BCP Server class.  Manages the socket server to send and receive BCP messages.
@@ -31,6 +32,13 @@ public class BcpServer : MonoBehaviour
     /// The BCP Specification document version implemented
     /// </summary>
     public const string BCP_SPECIFICATION_VERSION = "1.1";
+
+    /// <summary>
+    /// When true, expects real OPP hardware (no auto-launch of MPF with VPE override).
+    /// When false, launches MPF with config,config_vpe on startup for virtual/VPE testing.
+    /// Toggle this in the Inspector to swap between real hardware and VPE without code changes.
+    /// </summary>
+    public bool UseRealHardware = true;
 
     /// <summary>
     /// The TCP listener.
@@ -88,6 +96,46 @@ public class BcpServer : MonoBehaviour
 #endif
 
 	}
+
+    void Start()
+    {
+        // Auto-launch MPF with VPE config override when not using real hardware
+        if (!UseRealHardware)
+        {
+            LaunchMpf("config,config_vpe");
+        }
+
+        // Start the BCP server (default port 5050)
+        Init(5050);
+    }
+
+    /// <summary>
+    /// Launches MPF with the given config files (comma-separated).
+    /// Working directory is set to the StreamingAssets machine folder.
+    /// </summary>
+    /// <param name="configArg">Config argument for -c, e.g. "config,config_vpe"</param>
+    public void LaunchMpf(string configArg)
+    {
+        try
+        {
+            string machineFolder = Path.Combine(Application.streamingAssetsPath, "MpfMachineFolder");
+            ProcessStartInfo startInfo = new ProcessStartInfo
+            {
+                FileName = "mpf",
+                Arguments = "-b -c " + configArg,
+                WorkingDirectory = machineFolder,
+                UseShellExecute = true,
+                CreateNoWindow = false
+            };
+
+            Process.Start(startInfo);
+            BcpLogger.Trace("BcpServer: Launched MPF with config " + configArg + " from " + machineFolder);
+        }
+        catch (Exception e)
+        {
+            BcpLogger.Trace("BcpServer: Failed to launch MPF: " + e.ToString());
+        }
+    }
 
     /// <summary>
     /// Called when the script instance is disabled.
