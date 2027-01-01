@@ -384,9 +384,7 @@ public class BcpBridge : MonoBehaviour
 
     void OnDestroy()
     {
-        _running = false;
-        try { _listener?.Stop(); } catch { }
-        if (_mpf != null && !_mpf.HasExited) _mpf.Kill();
+        KillMpf();
     }
 
     void OnApplicationQuit()
@@ -404,11 +402,25 @@ public class BcpBridge : MonoBehaviour
         _running = false;
         try { _listener?.Stop(); } catch { }
 
+        // Kill the whole process tree we started (cmd + python child)
         if (_mpf != null && !_mpf.HasExited)
         {
+            try
+            {
+                var killer = new ProcessStartInfo
+                {
+                    FileName = "taskkill",
+                    Arguments = "/F /T /PID " + _mpf.Id,
+                    UseShellExecute = false,
+                    CreateNoWindow = true
+                };
+                Process.Start(killer)?.WaitForExit(2000);
+            }
+            catch { }
             try { _mpf.Kill(); } catch { }
         }
 
+        // Also clean up any leftover mpf / python -m mpf processes
         try
         {
             foreach (var p in Process.GetProcessesByName("mpf"))
@@ -425,7 +437,7 @@ public class BcpBridge : MonoBehaviour
                     {
                         string title = "";
                         try { title = p.MainWindowTitle; } catch { }
-                        if (title.Contains("mpf") || title.Contains("Mission Pinball"))
+                        if (title.Contains("mpf") || title.Contains("Mission Pinball") || title.Contains("python -m mpf"))
                             p.Kill();
                     }
                 }
