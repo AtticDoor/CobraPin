@@ -81,10 +81,10 @@ public class BcpBridge : MonoBehaviour
         // Real: just "config". Virtual/VPE: "config,config_vpe".
         string configArg = UseRealHardware ? "config" : "config,config_vpe";
 
-        // py is on PATH even when the mpf script is not.
+        // Use python (not py) so it hits the working MPF environment.
         string args = textUi
-            ? "/k py -m mpf -c " + configArg + " -t -v -a"
-            : "/k py -m mpf -c " + configArg + " -v -a";
+            ? "/k python -m mpf -c " + configArg + " -t -v -a"
+            : "/k python -m mpf -c " + configArg + " -v -a";
         var psi = new ProcessStartInfo
         {
             FileName = "cmd.exe",
