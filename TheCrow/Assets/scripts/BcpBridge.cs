@@ -19,6 +19,13 @@ public class BcpBridge : MonoBehaviour
     public string machineFolder = @"C:\\CobraPin\\TheCrow\\Assets\\StreamingAssets\\MpfMachineFolder";
     public bool textUi = true;
 
+    /// <summary>
+    /// When true, launches MPF with real hardware config (config only).
+    /// When false, launches with VPE override (config,config_vpe) for virtual testing.
+    /// Toggle in the Inspector to swap without code changes.
+    /// </summary>
+    public bool UseRealHardware = true;
+
     [Header("Debug")]
     public string lastLog = "none";
     public string lastLine = "none";
@@ -70,7 +77,14 @@ public class BcpBridge : MonoBehaviour
 
     void LaunchMpf()
     {
-        string args = textUi ? "/k mpf -t -v -a" : "/k mpf -v -a";
+        // Choose config based on UseRealHardware toggle.
+        // Real: just "config". Virtual/VPE: "config,config_vpe".
+        string configArg = UseRealHardware ? "config" : "config,config_vpe";
+
+        // Use python (not py) so it hits the working MPF environment.
+        string args = textUi
+            ? "/k python -m mpf -c " + configArg + " -t -v -a"
+            : "/k python -m mpf -c " + configArg + " -v -a";
         var psi = new ProcessStartInfo
         {
             FileName = "cmd.exe",
@@ -79,7 +93,8 @@ public class BcpBridge : MonoBehaviour
             UseShellExecute = true
         };
         _mpf = Process.Start(psi);
-        lastLog = "MPF launched";
+        lastLog = "MPF launched with " + configArg;
+        UnityEngine.Debug.Log("[BCP] Launched MPF with config: " + configArg);
     }
 
     void Listen()
@@ -369,9 +384,7 @@ public class BcpBridge : MonoBehaviour
 
     void OnDestroy()
     {
-        _running = false;
-        try { _listener?.Stop(); } catch { }
-        if (_mpf != null && !_mpf.HasExited) _mpf.Kill();
+        KillMpf();
     }
 
     void OnApplicationQuit()
@@ -389,11 +402,25 @@ public class BcpBridge : MonoBehaviour
         _running = false;
         try { _listener?.Stop(); } catch { }
 
+        // Kill the whole process tree we started (cmd + python child)
         if (_mpf != null && !_mpf.HasExited)
         {
+            try
+            {
+                var killer = new ProcessStartInfo
+                {
+                    FileName = "taskkill",
+                    Arguments = "/F /T /PID " + _mpf.Id,
+                    UseShellExecute = false,
+                    CreateNoWindow = true
+                };
+                Process.Start(killer)?.WaitForExit(2000);
+            }
+            catch { }
             try { _mpf.Kill(); } catch { }
         }
 
+        // Also clean up any leftover mpf / python -m mpf processes
         try
         {
             foreach (var p in Process.GetProcessesByName("mpf"))
@@ -410,7 +437,7 @@ public class BcpBridge : MonoBehaviour
                     {
                         string title = "";
                         try { title = p.MainWindowTitle; } catch { }
-                        if (title.Contains("mpf") || title.Contains("Mission Pinball"))
+                        if (title.Contains("mpf") || title.Contains("Mission Pinball") || title.Contains("python -m mpf"))
                             p.Kill();
                     }
                 }

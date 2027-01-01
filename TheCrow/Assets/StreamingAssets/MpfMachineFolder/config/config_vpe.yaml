@@ -1,7 +1,14 @@
 #config_version=6
-# VPE / Unity override. Load with: mpf -c config,config_vpe
-# Keeps your OPP hardware config intact for the real machine.
-# Note: MPF 0.81 removed the keyboard: config section. Keys are only in gmc.cfg.
+# Virtual / VPE override. Does NOT replace the OPP hardware config.
+#
+# How to run:
+#   Real hardware (OPP on COM3/COM4):  run_hardware.bat
+#   Classic VPX (COM bridge):          run_vpx.bat        (mpf both --vpx)
+#   Unity VPE / no hardware:           run_vpe.bat        (mpf -c config,config_vpe)
+#
+# VPE (Unity) reads this machine folder from Assets/StreamingAssets/MpfMachineFolder.
+# In the Unity table, add component Pinball > Game Logic Engine > Mission Pinball Framework,
+# then click Get Machine Description, then Populate Hardware.
 
 hardware:
   platform: virtual
@@ -17,3 +24,9 @@ bcp:
       type: mpf.core.bcp.bcp_socket_client.BCPClientSocket
       required: false
       exit_on_close: false
+
+# Start a virtual game with 3 balls already in the trough
+virtual_platform_start_active_switches:
+  - s_trough1
+  - s_trough2
+  - s_trough3
