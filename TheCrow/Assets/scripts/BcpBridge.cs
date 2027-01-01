@@ -19,6 +19,13 @@ public class BcpBridge : MonoBehaviour
     public string machineFolder = @"C:\\CobraPin\\TheCrow\\Assets\\StreamingAssets\\MpfMachineFolder";
     public bool textUi = true;
 
+    /// <summary>
+    /// When true, launches MPF with real hardware config (config only).
+    /// When false, launches with VPE override (config,config_vpe) for virtual testing.
+    /// Toggle in the Inspector to swap without code changes.
+    /// </summary>
+    public bool UseRealHardware = true;
+
     [Header("Debug")]
     public string lastLog = "none";
     public string lastLine = "none";
@@ -70,10 +77,14 @@ public class BcpBridge : MonoBehaviour
 
     void LaunchMpf()
     {
-        // py is on PATH even when the mpf script is not. config_vpe forces the virtual platform.
+        // Choose config based on UseRealHardware toggle.
+        // Real: just "config". Virtual/VPE: "config,config_vpe".
+        string configArg = UseRealHardware ? "config" : "config,config_vpe";
+
+        // py is on PATH even when the mpf script is not.
         string args = textUi
-            ? "/k py -m mpf -c config,config_vpe -t -v -a"
-            : "/k py -m mpf -c config,config_vpe -v -a";
+            ? "/k py -m mpf -c " + configArg + " -t -v -a"
+            : "/k py -m mpf -c " + configArg + " -v -a";
         var psi = new ProcessStartInfo
         {
             FileName = "cmd.exe",
@@ -82,7 +93,8 @@ public class BcpBridge : MonoBehaviour
             UseShellExecute = true
         };
         _mpf = Process.Start(psi);
-        lastLog = "MPF launched";
+        lastLog = "MPF launched with " + configArg;
+        UnityEngine.Debug.Log("[BCP] Launched MPF with config: " + configArg);
     }
 
     void Listen()
