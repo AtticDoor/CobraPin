@@ -44,7 +44,7 @@ s_trough5               1-0-44
 s_shooter_lane          1-0-45
 s_orbit_left            1-0-48
 s_orbit_center          1-0-49
-s_vuk_left              1-0-50
+s_left_vuk              1-0-50
 s_ll_standup            1-0-51
 s_lr_standup            1-0-52
 s_right_ramp_standup_right  1-0-56
@@ -59,18 +59,11 @@ s_top_rollover_left     1-0-66
 s_left_ramp_standup_right   1-0-67
 s_left_ramp_standup_left    1-0-68
 s_left_return_lane      1-0-71
-s_center_ramp_standup   1-0-72
-s_upper_ball_launch     1-0-73
-s_lower_super_vuk       1-0-74
+s_left_scoop_standup    1-0-72
 s_left_orbit_rollover   1-0-75
-s_upper_vuk             1-0-76
 s_pop_right             1-0-77
 s_pop_bottom            1-0-78
 s_pop_left              1-0-79
-s_shark_scoop           1-0-80
-s_under_playfield_ramp_enter  1-0-81
-s_upper_right_shark_rollover  1-0-82
-s_2bank_bottom          1-0-83
 s_spinner               1-0-84
 s_center_ramp_exit      1-0-87
 

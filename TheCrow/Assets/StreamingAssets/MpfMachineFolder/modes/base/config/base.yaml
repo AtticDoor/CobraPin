@@ -17,8 +17,6 @@ variable_player:
     score: 10
   s_right_slingshot_active:
     score: 10
-  s_shark_scoop_active:
-    score: 500
   s_left_outlane_active:
     score: 100
     some_variable: 1

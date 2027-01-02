@@ -106,7 +106,7 @@ switches:
     number: 1-0-48
   s_orbit_center:
     number: 1-0-49
-  s_vuk_left:
+  s_left_vuk:
     number: 1-0-50
   s_ll_standup:
     number: 1-0-51
@@ -190,15 +190,9 @@ switches:
     number: 1-0-78
   s_pop_right:
     number: 1-0-77
-  s_upper_vuk:
-    number: 1-0-76
   s_left_orbit_rollover:
     number: 1-0-75
-  s_lower_super_vuk:
-    number: 1-0-74
-  s_upper_ball_launch:
-    number: 1-0-73
-  s_center_ramp_standup:
+  s_left_scoop_standup:
     number: 1-0-72
   
 
@@ -212,14 +206,6 @@ switches:
     number: 1-0-85   
   s_spinner:
     number: 1-0-84
-  s_2bank_bottom:
-    number: 1-0-83
-  s_upper_right_shark_rollover:
-    number: 1-0-82
-  s_under_playfield_ramp_enter:
-    number: 1-0-81
-  s_shark_scoop:
-    number: 1-0-80
 
 
     
